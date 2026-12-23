@@ -560,6 +560,92 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
   .bnav{bottom:14px;border-radius:22px}
   .rest-bar{bottom:90px}
 }
+
+/* Live workout */
+#wkt-elapsed{display:flex;align-items:center;gap:9px;font-size:21px;letter-spacing:-.6px}
+#wkt-elapsed:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px var(--acc-dim);margin-left:5px}
+.topbar-right:has(#wkt-elapsed) .btn-red{background:var(--acc);color:var(--acc-txt);border:0}
+.live-head,.live-list{max-width:560px;margin:auto;padding:10px 16px}
+.live-head button,.live-list button{cursor:pointer;font-family:inherit}
+.live-title,.live-controls,.location-switch,.live-rest,.live-metrics{display:flex;align-items:center}
+.live-title{gap:10px;margin-bottom:12px}
+.live-title input{font-size:clamp(23px,6.6vw,30px);letter-spacing:-.9px;font-weight:800;text-overflow:ellipsis}
+.live-title button,.exercise-options,.live-rest button{display:grid;place-items:center;flex:none;width:38px;height:38px;color:var(--txt);background:var(--card);border:1px solid var(--brd2);border-radius:50%}
+.live-metrics{gap:8px;justify-content:space-between;font-size:12px;font-weight:600;color:var(--sub);padding:16px;border:1px solid var(--brd2);border-radius:22px;background:radial-gradient(ellipse at 0% 50%,#c2fa6419,transparent 65%),var(--card);font-variant-numeric:tabular-nums}
+.live-metrics small{display:block;color:var(--sub);font-size:11.5px;margin-bottom:4px}
+.live-metrics strong{color:var(--txt);font-size:22px;letter-spacing:-.6px}
+.live-ring{width:62px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--acc) var(--progress),#ffffff1c 0);flex:none}
+.live-ring b{display:grid;place-items:center;background:#20251e;color:var(--acc);width:calc(100% - 10px);aspect-ratio:1;border-radius:50%;font-size:15px;letter-spacing:-.5px}
+.swimming,.swimming + .live-list{--acc:#72d7ff;--acc-txt:#04222e}
+.swimming .live-metrics{background:linear-gradient(115deg,#203039,var(--card));justify-content:space-around}
+.swimming .live-ring b{background:#1b2932}
+.live-controls{justify-content:space-between;margin:14px 0 2px;gap:6px}
+.location-switch{background:var(--card);border-radius:22px;padding:3px}
+.location-switch button{border:0;color:var(--sub);background:none;font-size:13px;font-weight:600;height:34px;padding:0 14px;border-radius:20px}
+.location-switch [aria-pressed=true]{color:var(--txt);background:#383d41;box-shadow:0 1px 5px #0003}
+.live-rest{gap:7px;font-size:12px;color:var(--sub)}
+.live-rest b{font-size:14px;font-variant-numeric:tabular-nums;color:var(--txt)}
+.live-rest button{font-size:19px;width:34px;height:34px}
+.live-head .wkt-note-input{background:none;border:0;padding:10px 2px;font-size:14px;margin:0;color:var(--txt)}
+.live-head .wkt-note-input:focus,.live-list .ex-note-input:focus{font-size:16px}
+.live-list{padding-top:0;padding-bottom:70px;gap:12px}
+.first-exercise{width:100%;border:1px solid var(--brd2);border-radius:25px;padding:30px 16px 22px;display:grid;place-items:center;gap:16px;color:var(--acc);background:radial-gradient(ellipse at 50% 20%,#ffffff0d,transparent 65%),repeating-linear-gradient(120deg,transparent 0 11px,#ffffff03 11px 12px),var(--card)}
+.first-exercise svg{width:112px;filter:drop-shadow(0 6px 6px #0004)}
+.first-exercise strong{color:var(--txt);font-size:21px;letter-spacing:-.6px}
+.first-exercise span,.live-list .add-ex-btn{width:100%;background:var(--acc);color:var(--acc-txt);padding:16px;border:0;border-radius:16px;font-weight:700;font-size:16px}
+.live-list .ex-card{border-radius:23px;padding:16px;scroll-margin-top:calc(74px + env(safe-area-inset-top))}
+.live-list .ex-card-hd{gap:11px;margin:0}
+.live-list .ex-body.open{margin-top:14px}
+.exercise-index{background:var(--acc-dim);color:var(--acc);border-radius:13px;font-size:16px;font-weight:800;letter-spacing:-.4px;display:grid;place-items:center;width:42px;height:42px;flex:none}
+.live-list .ex-name{white-space:normal;overflow-wrap:anywhere;font-size:17px;font-weight:750;line-height:1.15;letter-spacing:-.45px}
+.live-list .ex-sub{margin-top:4px;font-size:12px;color:var(--sub)}
+.exercise-options{border:none;background:none;letter-spacing:1px;font-weight:800;color:var(--sub);margin-right:-6px}
+.exercise-options[aria-expanded=true]{background:var(--card2);color:var(--acc)}
+.exercise-settings{background:var(--card2);padding:12px;border-radius:15px;margin-bottom:12px}
+.exercise-settings button{font-family:inherit;min-height:36px}
+.swap-ex{background:none;border:none;color:var(--acc);font-weight:600}
+.live-note{font-size:13px;color:var(--sub);margin-bottom:10px;overflow-wrap:anywhere;white-space:pre-wrap}
+.exercise-settings:not([hidden]) + .live-note{display:none}
+.live-list .sets-hdr{font-size:11px;color:var(--sub);text-transform:none;letter-spacing:0;padding:0 3px;margin:10px 0 8px;gap:4px}
+.live-list .set-row{border-radius:14px;margin:4px 0;padding:3px;align-items:center}
+.live-list .set-row.upcoming{background:var(--acc-dim);box-shadow:inset 0 0 0 1px var(--acc-brd)}
+.live-list .set-cell{min-width:0;background:#ffffff09;border:0;font-size:18px;min-height:44px;padding:4px 1px;font-variant-numeric:tabular-nums}
+.live-list .set-row.done{background:transparent}
+.live-list .set-cell.done{background:none}
+.live-list .set-n:not(.warmup){border:none;font-size:13px}
+.live-list .upcoming .set-n:not(.warmup){color:var(--acc)}
+.live-list .set-circle{border:0;background:#ffffff0b;border-radius:12px;color:var(--mut);font-weight:700;font-size:19px}
+.live-list .set-circle.done{background:var(--acc);color:var(--acc-txt);box-shadow:none}
+.live-list .set-cell-unit{color:var(--sub)}
+.live-list .set-cell[onclick$="'r')"] .set-cell-unit{display:none}
+.live-list .add-row{gap:5px;margin:6px 0}
+.live-list .add-row button{font-size:13px;padding:0 5px;flex:1;background:none;border:none;white-space:nowrap;min-height:38px}
+.live-list .add-btn:first-child{color:var(--acc)}
+.live-list .set-rec-btn{box-shadow:none;margin:0;height:52px;font-weight:750}
+.rest-bar{max-width:528px;margin:auto}
+.rest-inner{border-color:var(--acc-brd)}
+@media(max-width:370px){
+  .live-head,.live-list{padding-inline:10px}
+  .live-list .ex-card{padding:12px}
+  .live-metrics{padding:12px 9px;gap:5px}
+  .live-ring{width:50px}
+  .live-ring b{font-size:13px}
+  .live-metrics strong{font-size:18px}
+  .live-metrics small{font-size:10px}
+  .location-switch button{padding:0 9px}
+  .live-rest{gap:4px}
+  .live-rest button{width:30px;height:30px}
+  .live-list .set-cell{font-size:16px}
+  .live-list .set-cell-unit{font-size:9px}
+  .live-list .add-row button{font-size:12px}
+  .live-list .ex-vol{display:none}
+}
+.live-list .sets-hdr>div{text-align:center}
+.live-list .sets-hdr+div[style*="font-size:10px"]{margin:0 0 7px!important;font-size:11px!important}
+.live-list .ex-vol{background:var(--acc-dim)}
+.live-list .set-row.warmup-row{opacity:.85}
+.live-list .set-row.failed-row .set-cell{color:var(--red)}
+.live-list .set-row.failed-row{background:#f43f5e12}
 </style>
 </head>
 <body>
@@ -1078,7 +1164,7 @@ function renderTopbar() {
     if (ACTIVE_WKT) {
       var awkt = getWkt(ACTIVE_WKT.date, ACTIVE_WKT.wid);
       var hasProgress = awkt && (awkt.exercises||[]).some(function(ex){ return (ex.sets||[]).some(function(s){ return s.done; }); });
-      r.innerHTML = '<span class="wkt-timer" id="wkt-elapsed">0:00</span>' +
+      r.innerHTML = '<span class="wkt-timer" id="wkt-elapsed">'+fmtTime(WKT_START ? Math.floor((Date.now()-WKT_START)/1000) : 0)+'</span>' +
         (!hasProgress ? '<button class="btn btn-sm" style="color:var(--sub)" onclick="cancelWorkout()">Отменить</button>' : '') +
         '<button class="btn btn-red btn-sm" onclick="finishWorkout()">Завершить</button>';
     } else if (PLAN_WKT) {
@@ -2493,6 +2579,7 @@ function startWorkout(fromTpl) {
   WKT_TIMER_ID = setInterval(tickWktTimer, 1000);
   acquireWakeLock();
   goTab('workout');
+  document.getElementById('pg-workout').scrollTop = 0;
 }
 
 function cancelWorkout() {
@@ -3690,8 +3777,6 @@ function tickWktTimer() {
   if (!WKT_START) return;
   var el = document.getElementById('wkt-elapsed');
   if (el) el.textContent = fmtTime(Math.floor((Date.now()-WKT_START)/1000));
-  var td = document.getElementById('wkt-timer-disp');
-  if (td) td.textContent = fmtTime(Math.floor((Date.now()-WKT_START)/1000));
   updateVolBar();
 }
 function fmtTime(sec) { return Math.floor(sec/60)+':'+pad(sec%60); }
@@ -3753,6 +3838,23 @@ function workoutDashboard(hasWorkout, recovering) {
   if (!recovering) h += '<button class="btn" onclick="startRecovery()">'+
     '<svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Восстановление</button>';
   return h+'</div>';
+}
+
+var expandedExerciseOptions = new WeakSet();
+function showExerciseOptions(index) {
+  var exercise = getWkt(ACTIVE_WKT.date, ACTIVE_WKT.wid).exercises[index];
+  if (expandedExerciseOptions.has(exercise)) expandedExerciseOptions.delete(exercise);
+  else expandedExerciseOptions.add(exercise);
+  renderWorkout();
+}
+
+function firstExerciseHtml(pool) {
+  var artwork = pool
+    ? '<path d="M16 49q11-10 22 0t22 0t22 0t22 0M16 63q11-10 22 0t22 0t22 0t22 0M28 36l25-18 17 10"/><circle cx="87" cy="29" r="7"/>'
+    : '<g transform="rotate(-32 60 41)"><path d="M10 41h100" stroke-width="9"/><rect x="28" y="12" width="13" height="58" rx="5"/><rect x="79" y="12" width="13" height="58" rx="5"/><rect x="15" y="22" width="12" height="38" rx="5"/><rect x="93" y="22" width="12" height="38" rx="5"/></g>';
+  return '<button class="first-exercise" onclick="openDbModal()">'+
+    '<svg aria-hidden="true" viewBox="0 0 120 84" fill="#222827" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+artwork+'</svg>'+
+    '<strong>Первое упражнение</strong><span>＋ Выбрать из базы</span></button>';
 }
 
 function renderWorkout() {
@@ -3823,62 +3925,48 @@ function renderWorkout() {
   var wkt = getWkt(ACTIVE_WKT.date, ACTIVE_WKT.wid);
   if (!wkt) { ACTIVE_WKT = null; renderWorkout(); return; }
 
-  var elapsed = WKT_START ? fmtTime(Math.floor((Date.now()-WKT_START)/1000)) : '0:00';
-  var kg = 0, sets = 0;
-  (wkt.exercises||[]).forEach(function(ex) {
-    (ex.sets||[]).forEach(function(s){ if(s.done){ sets++; if(!s.warmup && !s.failed) kg += (s.w||0)*(s.r||1); } });
+  if (CUR_TAB === 'workout') renderTopbar();
+  var exs = wkt.exercises || [];
+  var pool = wkt.loc === 'pool';
+  var sets = 0, total = 0, kg = 0;
+  exs.forEach(function(ex) {
+    total += ex.sets.length;
+    ex.sets.forEach(function(s) {
+      if (!s.done) return;
+      sets++;
+      if (!s.warmup && !s.failed) kg += (s.w||0)*(s.r||1);
+    });
   });
-
-  var h = '<div class="wkt-head">' +
-    '<div class="wkt-actions">' +
-    '<div style="min-width:0">' +
-    '<div class="sec-badge">Активная тренировка</div>' +
-    '<input class="wkt-name-inp" value="'+esc(wkt.name)+'" placeholder="Название" oninput="setActiveName(this.value)" onfocus="this.select()">' +
-    '<div class="wkt-timer-row"><div class="wkt-dot"></div><span id="wkt-timer-disp">'+elapsed+'</span>' +
-    '<span style="margin-left:6px;color:var(--dim)">· '+(wkt.loc==='pool'?'🌊 Бассейн':'🏋️ Зал')+'</span></div>' +
-    '</div>' +
-    '<button class="btn btn-sm" onclick="shareActiveWorkoutCard()" title="Поделиться карточкой сейчас" style="flex-shrink:0;padding:8px 12px">📸</button>' +
-    '<button class="btn btn-red btn-sm" onclick="finishWorkout()" style="flex-shrink:0;white-space:nowrap">✓ Завершить</button>' +
-    '</div>' +
-    '<div class="wkt-stats">' +
-    '<div class="stat-pill"><div class="stat-pill-lbl">Объём</div>' +
-    '<div class="stat-pill-val" id="vol-kg">'+kg+'</div></div>' +
-    '<div class="stat-pill"><div class="stat-pill-lbl">Подходы</div>' +
-    '<div class="stat-pill-val green" id="vol-sets">'+sets+'</div></div>' +
-    '</div></div>';
-
-  // Location toggle inside workout
-  h += '<div style="display:flex;background:var(--card2);border:1px solid var(--brd2);border-radius:8px;overflow:hidden;margin:0 14px 4px;max-width:560px;margin-left:auto;margin-right:auto">' +
-    '<button style="flex:1;padding:7px 12px;font-size:12px;font-weight:700;font-family:inherit;border:none;cursor:pointer;transition:all .15s;'+
-    (wkt.loc!=='pool'?'background:rgba(34,197,94,0.2);color:var(--acc)':'background:none;color:var(--sub)')+'" onclick="setWktLoc(\'gym\')">🏋️ Зал</button>' +
-    '<button style="flex:1;padding:7px 12px;font-size:12px;font-weight:700;font-family:inherit;border:none;cursor:pointer;transition:all .15s;'+
-    (wkt.loc==='pool'?'background:rgba(56,189,248,0.15);color:var(--blu)':'background:none;color:var(--sub)')+'" onclick="setWktLoc(\'pool\')">🌊 Бассейн</button>' +
-    '</div>';
-
-  h += '<div style="display:flex;align-items:center;justify-content:center;gap:10px;max-width:560px;margin:0 auto 4px;padding:0 14px;font-size:12px;color:var(--mut)">' +
-    '<span>⏱ Отдых между подходами</span>' +
-    '<button onclick="setRestSetCfg(-5)" style="width:26px;height:26px;border-radius:8px;background:var(--card2);border:1px solid var(--brd2);color:var(--txt);font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;-webkit-user-select:none;user-select:none">−</button>' +
-    '<span style="font-weight:700;color:var(--txt);min-width:34px;text-align:center">'+fmtTime(defaultRestSet())+'</span>' +
-    '<button onclick="setRestSetCfg(5)" style="width:26px;height:26px;border-radius:8px;background:var(--card2);border:1px solid var(--brd2);color:var(--txt);font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;-webkit-user-select:none;user-select:none">+</button>' +
-    '</div>';
-
-  h += '<div style="max-width:560px;margin:0 auto 6px;padding:0 14px">' +
-    '<input type="text" class="wkt-note-input" value="'+esc(wkt.note||'')+'" placeholder="+ заметка к тренировке" oninput="updateWktNote(this.value)" />' +
-    '</div>';
+  var percent = total ? Math.round(100 * sets / total) : 0;
+  var h = '<div class="live-head'+(pool?' swimming':'')+'">'+
+    '<div class="live-title"><input class="wkt-name-inp" aria-label="Название тренировки" value="'+esc(wkt.name)+'" placeholder="Название" oninput="setActiveName(this.value)" onfocus="this.select()">'+
+    '<button aria-label="Поделиться" onclick="shareActiveWorkoutCard()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg></button></div>'+
+    '<div class="live-metrics">'+
+    '<div class="live-ring" style="--progress:'+percent+'%"><b>'+percent+'%</b></div>'+
+    '<div><small>Подходы</small><strong id="vol-sets">'+sets+'</strong>'+(total?' / '+total:'')+'</div>'+
+    '<div><small>Упражнения</small><strong>'+exs.length+'</strong></div>'+
+    (pool?'':'<div><small>Объём</small><strong id="vol-kg">'+kg+'</strong> кг</div>')+
+    '</div>'+
+    '<div class="live-controls"><div class="location-switch">'+
+    '<button aria-pressed="'+!pool+'" onclick="setWktLoc(\'gym\')">Зал</button>'+
+    '<button aria-pressed="'+pool+'" onclick="setWktLoc(\'pool\')">Бассейн</button></div>'+
+    '<div class="live-rest"><span>Отдых</span><button aria-label="Уменьшить отдых" onclick="setRestSetCfg(-5)">−</button>'+
+    '<b>'+fmtTime(defaultRestSet())+'</b><button aria-label="Увеличить отдых" onclick="setRestSetCfg(5)">+</button></div></div>'+
+    '<input class="wkt-note-input" aria-label="Заметка к тренировке" value="'+esc(wkt.note||'')+'" placeholder="＋ Заметка к тренировке" oninput="updateWktNote(this.value)"></div>';
 
   // Таймер подходов (для статики) — опционально
   if ((wkt.exercises||[]).some(function(ex){ return isStatic(ex.name); })) {
     h += '<button onclick="openWorkoutTimer()" style="display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 28px);max-width:560px;margin:6px auto 2px;height:46px;border-radius:14px;background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.4);color:#34d399;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;-webkit-user-select:none;user-select:none">⏱️ Таймер подходов</button>';
   }
 
-  h += '<div class="ex-list">';
-  var exs = wkt.exercises || [];
+  h += '<div class="ex-list live-list">';
+  if (!exs.length) h += firstExerciseHtml(pool);
   exs.forEach(function(ex, ei) {
     var doneSets = ex.sets.filter(function(s){return s.done;}).length;
     var cardio = isCardio(ex.name);
     var swim   = isSwim(ex.name);
     var stat   = isStatic(ex.name);
-    var color = exTileColor(ex.name);
+    var nextSet = ex.sets.findIndex(function(set){ return !set.done; });
     var group = exGroup(ex.name);
     var exVol = 0;
     ex.sets.forEach(function(s){ if(s.done && !s.warmup && !s.failed) exVol += (s.w||0)*(s.r||1); });
@@ -3894,25 +3982,35 @@ function renderWorkout() {
     // A fully-done exercise collapses by default (tap to re-expand) so long workouts
     // don't require scrolling past sets you've already finished.
     var allDone = ex.sets.length > 0 && doneSets === ex.sets.length;
-    var exCollapsed = allDone && !OPEN_EX[ei];
+    var optionsOpen = expandedExerciseOptions.has(ex);
+    var exCollapsed = allDone && !OPEN_EX[ei] && !optionsOpen;
 
     h += '<div class="ex-card"'+(ex.linkedToPrev?' style="border-left:3px solid var(--acc)"':'')+'>';
     h += '<div class="ex-card-hd"'+(allDone?' onclick="toggleEx('+ei+')" style="cursor:pointer"':'')+'>' +
-      '<div class="ex-tile" style="background:'+color+';opacity:0.85">'+letterOf(ex.name)+'</div>' +
+      '<div class="exercise-index">'+(allDone ? '✓' : pad(ei+1))+'</div>' +
       '<div class="ex-info">' +
         '<div class="ex-name">'+esc(exTitle(ex))+'</div>' +
         '<div class="ex-sub">'+(group||'Упражнение')+' · '+doneSets+'/'+ex.sets.length+' подх.'+(allDone?' ✓':'')+'</div>' +
       '</div>' +
       (exVol > 0 ? '<div class="ex-vol">'+exVol+' кг</div>' : '') +
       (allDone ? '<span class="ex-chev'+(exCollapsed?'':' open')+'"><svg width="6" height="10" viewBox="0 0 8 14" fill="none"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' : '') +
-      '<button onclick="event.stopPropagation();substituteEx('+ei+')" title="Заменить упражнение" style="flex-shrink:0;background:none;border:none;color:var(--dim);font-size:16px;cursor:pointer;padding:4px;margin-left:2px;-webkit-user-select:none;user-select:none">🔄</button>' +
+      '<button class="exercise-options" aria-label="Настройки упражнения" aria-expanded="'+optionsOpen+'" onclick="event.stopPropagation();showExerciseOptions('+ei+')">•••</button>' +
       '</div>';
 
     h += '<div class="ex-body'+(exCollapsed?'':' open')+'">';
     h += styleChips(ex, ei);
     h += gearChips(ex, ei);
+    h += '<div class="exercise-settings"'+(optionsOpen?'':' hidden')+'>'+
+      '<button class="swap-ex" onclick="substituteEx('+ei+')">Заменить упражнение</button>';
     h += '<input type="text" class="ex-note-input" value="'+esc(ex.note||'')+'" placeholder="+ заметка" oninput="updateExNote('+ei+',this.value)" onclick="event.stopPropagation()" />';
     h += exRestRowHtml(ei, ex);
+    h += '<div class="ex-move-row">' +
+      '<button class="ex-move-btn" onclick="moveEx('+ei+',-1)"'+(ei===0?' disabled':'')+'>↑</button>' +
+      '<button class="ex-move-btn" onclick="moveEx('+ei+',1)"'+(ei===exs.length-1?' disabled':'')+'>↓</button>' +
+      '<button class="rm-ex-btn" style="flex:1;margin-top:0" onclick="removeEx('+ei+')">Удалить упражнение</button>' +
+      '</div>';
+    h += '</div>';
+    if (ex.note) h += '<div class="live-note">'+esc(ex.note)+'</div>';
     if (!cardio && !swim && !stat) {
       var st = getExStats(ex.name);
       if (st) {
@@ -3923,26 +4021,26 @@ function renderWorkout() {
         var rpeHint = rpeSuggestionText(st.lastRPE, ex.name);
         if (rpeHint) h += '<div style="font-size:11px;color:var(--acc);margin:2px 0 4px 2px">'+rpeHint+'</div>';
       }
-      h += '<div class="sets-hdr" style="grid-template-columns:26px 1fr 0.85fr 34px 44px"><div>№</div><div>Вес</div><div>Повт</div><div>RPE</div><div></div></div>';
-      h += '<div style="font-size:10px;color:var(--mut);margin:-4px 0 6px 2px">Тапни № — отметить разминочный подход</div>';
+      h += '<div class="sets-hdr" style="grid-template-columns:26px 1fr 0.85fr 34px 44px"><div>№</div><div>Вес</div><div>Повторы</div><div>RPE</div><div></div></div>';
+      h += '<div style="font-size:10px;color:var(--mut);margin:-4px 0 6px 2px">Нажми на номер для разминки</div>';
     } else if (stat) {
-      h += '<div class="sets-hdr" style="grid-template-columns:26px 1fr 30px"><div>№</div><div>Удержание</div><div></div></div>';
+      h += '<div class="sets-hdr" style="grid-template-columns:26px 1fr 44px"><div>№</div><div>Удержание</div><div></div></div>';
     } else if (swim) {
-      h += '<div class="sets-hdr" style="grid-template-columns:26px 1.15fr 0.95fr 30px"><div>№</div><div>Метраж</div><div>Время</div><div></div></div>';
+      h += '<div class="sets-hdr" style="grid-template-columns:26px 1.15fr 0.95fr 44px"><div>№</div><div>Метраж</div><div>Время</div><div></div></div>';
     }
     ex.sets.forEach(function(s, si) {
       if (stat) {
-        h += '<div class="set-row'+(s.done?' done':'')+'" style="grid-template-columns:26px 1fr 30px">';
+        h += '<div class="set-row'+(si===nextSet?' upcoming':'')+(s.done?' done':'')+'" style="grid-template-columns:26px 1fr 44px">';
         h += '<div class="set-n">'+(si+1)+'</div>';
         h += '<div class="set-cell'+(s.done?' done':'')+'" onclick="openSheet('+ei+','+si+',\'secs\')">'+(s.secs||60)+'<span class="set-cell-unit">сек</span></div>';
       } else if (swim) {
-        h += '<div class="set-row'+(s.done?' done':'')+'" style="grid-template-columns:26px 1.15fr 0.95fr 30px">';
+        h += '<div class="set-row'+(si===nextSet?' upcoming':'')+(s.done?' done':'')+'" style="grid-template-columns:26px 1.15fr 0.95fr 44px">';
         h += '<div class="set-n">'+(si+1)+'</div>';
         h += '<div class="set-cell'+(s.done?' done':'')+'" onclick="openSheet('+ei+','+si+',\'swimdist\')">'+(s.dist||0)+'<span class="set-cell-unit">м</span></div>';
         h += '<div class="set-cell'+(s.done?' done':'')+'" onclick="openSheet('+ei+','+si+',\'swimtime\')">'+(s.secs ? fmtTime(s.secs) : '<span style="color:var(--dim);font-weight:600;font-size:13px">+ время</span>')+'</div>';
       } else {
         var rowStyle = cardio ? '' : ' style="grid-template-columns:26px 1fr 0.85fr 34px 44px"';
-        h += '<div class="set-row'+(s.done?' done':'')+(s.warmup?' warmup-row':'')+(s.failed?' failed-row':'')+'"'+rowStyle+'>';
+        h += '<div class="set-row'+(si===nextSet?' upcoming':'')+(s.done?' done':'')+(s.warmup?' warmup-row':'')+(s.failed?' failed-row':'')+'"'+rowStyle+'>';
         if (cardio) {
           h += '<div class="set-n">'+(si+1)+'</div>';
           h += '<div class="set-cell'+(s.done?' done':'')+'" onclick="openSheet('+ei+','+si+',\'mins\')">'+(s.mins||20)+'<span class="set-cell-unit">мин</span></div>';
@@ -3954,43 +4052,37 @@ function renderWorkout() {
           h += '<div class="set-cell" onclick="openSheet('+ei+','+si+',\'rpe\')" style="font-size:13px">'+(s.rpe?s.rpe:'<span style="color:var(--dim)">–</span>')+'</div>';
         }
       }
-      h += '<div class="set-circle'+(s.done?' done':'')+'" onclick="toggleSetDone('+ei+','+si+')">✓</div>';
+      h += '<button type="button" aria-label="Подход '+(si+1)+'" aria-pressed="'+!!s.done+'" class="set-circle'+(s.done?' done':'')+'" onclick="toggleSetDone('+ei+','+si+' )">✓</button>';
       h += '</div>';
     });
     var canWarmup = !cardio && !swim && !stat && !ex.sets.some(function(s){ return s.warmup; });
     h += '<div class="add-row">' +
       '<button class="add-btn" onclick="addSet('+ei+')">+ Подход</button>' +
-      (canWarmup ? '<button class="add-btn" onclick="addWarmupSets('+ei+')" title="Разминка: 50%/70%/85% от рабочего веса">🔥 Разминка</button>' : '') +
-      (ex.sets.length>1?'<button class="del-btn" onclick="delSet('+ei+')">− Убрать</button>':'') +
+      (canWarmup ? '<button class="add-btn" onclick="addWarmupSets('+ei+')" title="Разминка: 50%/70%/85% от рабочего веса">Разминка</button>' : '') +
+      (ex.sets.length>1?'<button class="del-btn" onclick="delSet('+ei+')">− Подход</button>':'') +
       '</div>';
-    var nextSet = -1;
-    for (var si = 0; si < ex.sets.length; si++) if (!ex.sets[si].done){ nextSet = si; break; }
     if (nextSet !== -1) {
       var s = ex.sets[nextSet];
       var target = stat ? ((s.secs||60)+' сек') : swim ? ((s.dist||0)+' м'+(s.secs?' · '+fmtTime(s.secs):'')) : cardio ? ((s.mins||20)+' мин') : ((s.w||0)+' кг × '+(s.r||0));
       h += '<button class="set-rec-btn'+(swim?' pool':'')+'" onclick="recordSet('+ei+','+nextSet+')">' +
         '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>' +
-        'Записать подход · '+target+'</button>';
+        'Готово · '+target+'</button>';
     }
-    h += '<div class="ex-move-row">' +
-      '<button class="ex-move-btn" onclick="moveEx('+ei+',-1)"'+(ei===0?' disabled':'')+'>↑</button>' +
-      '<button class="ex-move-btn" onclick="moveEx('+ei+',1)"'+(ei===exs.length-1?' disabled':'')+'>↓</button>' +
-      '<button class="rm-ex-btn" style="flex:1;margin-top:0" onclick="removeEx('+ei+')">Удалить упражнение</button>' +
-      '</div>';
     h += '</div>';
     h += '</div>';
   });
 
-  var addClr = wkt.loc==='pool' ? 'var(--blu)' : 'var(--acc)';
-  var addBrd = wkt.loc==='pool' ? 'rgba(56,189,248,0.4)' : 'rgba(34,197,94,0.4)';
-  h += '<button class="add-ex-btn" onclick="openDbModal()" style="border-color:'+addBrd+';color:'+addClr+'">' +
-    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="'+addClr+'" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>' +
-    'Упражнение из базы</button>';
+  if (exs.length) h += '<button class="add-ex-btn" onclick="openDbModal()">＋ Добавить упражнение</button>';
   h += '</div>';
   pg.innerHTML = h;
 }
 
-function toggleEx(ei) { OPEN_EX[ei] = !OPEN_EX[ei]; renderWorkout(); }
+function toggleEx(ei) {
+  var ex = getWkt(ACTIVE_WKT.date, ACTIVE_WKT.wid).exercises[ei];
+  OPEN_EX[ei] = !expandedExerciseOptions.has(ex) && !OPEN_EX[ei];
+  expandedExerciseOptions.delete(ex);
+  renderWorkout();
+}
 
 function toggleSetDone(ei, si) {
   if (!ACTIVE_WKT) return;
@@ -4165,7 +4257,11 @@ function addExToWorkout(name) {
   saveST(); dbClose(); renderWorkout();
   setTimeout(function(){
     var pg = document.getElementById('pg-workout');
-    if (pg) pg.scrollTop = pg.scrollHeight;
+    if (pg) {
+      var last = pg.querySelector && pg.querySelector('.live-list .ex-card:last-of-type');
+      if (last && last.scrollIntoView) last.scrollIntoView({block:'start'});
+      else pg.scrollTop = pg.scrollHeight;
+    }
   }, 80);
 }
 

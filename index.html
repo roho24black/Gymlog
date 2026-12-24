@@ -957,6 +957,20 @@ body button.tech-open{margin-left:auto;display:grid;place-items:center;flex:none
 .tech-frame img{transition:opacity .23s}
 .playing .tech-breath i{transition:transform 3s ease-in-out}
 }
+.tech-sheet h2{margin-bottom:3px}
+.tech-sheet .tech-nav{margin:14px 0 8px;padding:4px;background:#101114;border-radius:16px}
+.tech-nav button:first-child{flex:1}
+.tech-nav button[aria-pressed=false]{background:transparent;color:#aab1bd}
+.tech-frame canvas{grid-area:1/1;width:100%;height:auto;max-height:34dvh;object-fit:contain;background:radial-gradient(ellipse at center,#252f38,#101419)}
+.tech-frame canvas:not([hidden])~img{display:none}
+.tech-caption:not(:empty){position:absolute;left:10px;bottom:10px;background:#13171de8;color:#c2fa64;padding:5px 12px;border-radius:12px;font-weight:bold}
+.tech-tools,.show-photos .tech-photos:not(:empty){display:flex;align-items:center;gap:8px;margin:10px 0 16px}
+.tech-photos,.show-photos .tech-tools{display:none}
+.tech-tools input{flex:1;min-width:0;height:40px;accent-color:#c2fa64;cursor:pointer}
+.tech-tools button{width:49px}
+.tech-tools button:first-child,.tech-photos button[aria-pressed=true]{background:#c2fa64;color:#151813}
+.tech-photos button{flex:1}
+.tech-sheet aside b{color:inherit;margin-right:4px}
 </style>
 </head>
 <body>
@@ -1280,39 +1294,251 @@ function techInfoButton(name){
   var i=techniques.findIndex(t=>t[0]===name);
   return i<0?'':'<button type="button" class="tech-open" aria-label="Техника · '+esc(name)+'" onclick="event.stopPropagation();openTechnique('+i+')"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 11v5m0-9v.4"/></svg></button>';
 }
-function openTechnique(i){
-  var [name,muscle,start,move,error,frames]=techniques[i];
-  techMedia=techMedia||JSON.parse(document.getElementById('tech-media').textContent);
-  var sheet=document.createElement('dialog'), phase=0, timer;
-  var still=frames.length===1;
-  var labels=({69:['Гребок','Скольжение'],70:['Пронос','Вход рук'],72:['Батт','Спина','Брасс','Кроль'],100:['Спереди','Сбоку']})[i] || (still?['Вдох','Выдох']:['Кадр 1','Кадр 2']);
-  sheet.className='tech-sheet';
-  sheet.setAttribute('aria-labelledby','tech-title');
-  sheet.innerHTML='<button class="tech-close" aria-label="Закрыть">×</button><small>ТЕХНИКА · '+String(i+1).padStart(3,'0')+'</small><h2 id="tech-title">'+esc(name)+'</h2><div class="tech-frame">'+frames.map((k,j)=>'<img alt="'+esc(name)+' · '+(still?'Удержание':labels[j])+'" src="data:image/webp;base64,'+techMedia[k]+'" '+(i===82?'style="transform:scaleX(-1)"':'')+'>').join('')+(still?'<div class="tech-breath">Дыхание <i></i></div>':'')+'</div><div class="tech-nav"><button></button>'+labels.map(x=>'<button>'+x+'</button>').join('')+'</div><strong>'+esc(muscle)+'</strong><p><b>01</b>'+esc(start)+'</p><p><b>02</b>'+esc(move)+'</p><aside>'+esc(error)+'</aside><footer>'+(frames[0].includes('-')?'Фото · Free Exercise DB / yuhonas':'ИИ-иллюстрация · ориентир для позы')+'</footer>';
-  document.body.appendChild(sheet);
-  var images=sheet.querySelectorAll('img'), buttons=sheet.querySelectorAll('.tech-nav button');
-  function draw(){
-    images.forEach((img,j)=>img.classList.toggle('visible-frame',still||phase===j));
-    buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===phase+1)));
-    buttons[0].textContent=timer?'Ⅱ':'▶';
-    buttons[0].setAttribute('aria-label',timer?'Пауза':'Воспроизвести');
-    sheet.classList.toggle('playing',!!timer);
-    sheet.classList.toggle('inhaling',phase===0);
+// Angles are in screen degrees. Keep segment lengths fixed through the cycle.
+function techniquePose(ctx,i,t){
+  const a=t*Math.PI*2, u=(1-Math.cos(a))/2, sin=Math.sin, cos=Math.cos;
+  const accent='#c2fa64', pale='#e6edfa', far='#778499', steel='#536071', blue='#86cbff';
+  const step=([x,y],angle,len)=>[x+len*cos(angle*Math.PI/180),y+len*sin(angle*Math.PI/180)];
+  function line(p,q,w,c){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(...q);ctx.stroke()}
+  function dot(p,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(...p,r,0,7);ctx.fill()}
+  function limb(p,q,r,c,w){
+    line(p,q,w,c);line(q,r,w*.79,c);dot(q,w*.35,'#253040');dot(q,2,c)
   }
-  function play(run){
-    clearInterval(timer);
-    timer=run?setInterval(()=>{phase=(phase+1)%labels.length;draw()},still?3200:1650):null;
-    draw();
+  function weight(p){dot(p,10,steel);dot(p,7,'#171c22');dot(p,3,accent)}
+  function torso(h,s){
+    line(h,s,21,pale);line(step(h,0,0),s,3,'#b1bdd0');
+    let head=[s[0]+(s[0]-h[0])*.42,s[1]+(s[1]-h[1])*.42];
+    dot(head,11,pale)
   }
-  buttons.forEach((btn,j)=>btn.onclick=()=>{if(j)phase=j-1;play(!j&&!timer)});
-  sheet.querySelector('.tech-close').onclick=()=>sheet.close();
-  sheet.onclick=e=>{
-    if(e.target===sheet){var r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()}};
-  sheet.onclose=()=>{clearInterval(timer);sheet.remove()};
-  sheet.showModal();
-  play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
-}
+  ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,320,230);ctx.lineCap='round';
+  for(let x=10;x<320;x+=20)for(let y=10;y<230;y+=20)dot([x,y],.8,'#354048');
+  if(i>=67&&i<=78){
+    // Top view. Recovery and pull follow separate arcs.
+    let style=i===72?[70,71,69,68][Math.min(3,Math.floor(t*4))]:i;
+    let v=i===72?a*4:a;
+    for(let y of [26,204])for(let x=-30;x<350;x+=32)line([x-32*t,y],[x+17-32*t,y],4,'#314758');
+    for(let side of [-1,1]){
+      let p=v+(side===1?Math.PI:0), frog=style===69, fly=style===70;
+      let bend=frog?Math.pow(sin(v/2),4):0;
+      let hip=[137,115+side*7],k=step(hip,180-side*(34*bend+3),46);
+      let foot=step(k,180-side*(5+35*sin(v)*bend),43);
+      limb(hip,k,foot,blue,14);
+      line(foot,step(foot,180-side*(bend*58+(style===76||frog?0:12*sin(fly?v*2:p))),16),8,pale);
+      let s=[192,115+side*14],sweep=(1-cos(fly?v:p))/2;
+      let angle=side*158*sweep,fore=angle-side*(sin(fly?v:p)>0?65:12)*sin(sweep*Math.PI);
+      if(frog){angle=side*(8+115*(1-cos(v))/2);fore=-side*(12+54*bend)}
+      if([74,75,77].includes(style)) {angle=-side*9;fore=angle}
+      let e=step(s,angle,35),hand=step(e,fore,37);
+      limb(s,e,hand,accent,11);
+      dot(hand,5,pale)
+    }
+    torso([137,115],[192,115]);line([192,102],[192,128],16,pale);
+    if(style===74||style===77){
+      let x=50+220*t;
+      line([40,186],[280,186],2,steel);dot([x,186],5,blue)
+    }
+    if(style===75)line([270,97],[270,133],19,blue);
+    if(style===76)dot([110,115],8,accent);
+    return
+  }
+  if(i===92||i===93){
+    let h=[135,i===92?194:130],s=[187,h[1]],dir=i===92?-1:1;
+    line([35,206],[285,206],2,steel);
+    limb(h,step(h,dir*90,41),step(step(h,dir*90,41),180,44),far,14);
+    limb(s,step(s,dir*90,34),step(s,dir*90,68),far,11);
+    torso(h,s);
+    let k=step(h,dir*(90+79*u),41),e=step(s,dir*90*(1-u),34);
+    limb(h,k,step(k,180,44),accent,14);
+    limb(s,e,step(s,dir*90*(1-u),68),blue,11);return
+  }
+  let has=(...ids)=>ids.includes(i), squat=has(5,6,34,35), hinge=has(36,37,65);
+  let lower=i<=12||squat||hinge||i===18;
+  let seated=has(2,8,9,11,14,15,16,17,20,23,33,46,61,62,63,66);
+  let hanging=has(13,43,53), bench=has(22,38,39,40,55,57);
+  if(has(32,45,54,56,65)){
+    ctx.translate(24,33);ctx.scale(.85,.85)
+  }
+  let ankle=[160,205],knee=step(ankle,-90+(squat?24*u:hinge?i===36?19*u:5*u:0),46);
+  let h=step(knee,-90-(squat?75*u:hinge?i===36?50*u:18*u:0),45);
+  let back=-90+(squat?31*u:hinge?65*u:has(19,42,44,58)?63:0);
+  let s=step(h,back,52),arm=90,fore=90,front=false;
+  line([32,213],[288,213],2,steel);
+  if(seated){
+    h=[130,157];knee=[175,157];ankle=step(knee,i===2?90-87*u:90,46);
+    if(i===11) {h[1]-=8*u;knee[1]-=8*u;ankle[1]-=8*u}
+    s=step(h,i===62?-120:-90,52);line([100,170],[156,170],9,steel);line([123,170],[123,210],7,steel)
+  }
+  if(has(0,1)){
+    h=[113,155];s=step(h,-132,52);
+    knee=step(h,(i===0?-45:0)-55*(1-u),45);
+    ankle=step(knee,(i===0?-45:0)+55*(1-u),46);
+    line(step(ankle,i===0?45:90,30),step(ankle,i===0?225:270,30),7,steel);
+    line([62,123],[108,170],10,steel)
+  }
+  if(has(3,4)){
+    if(i===3){h=[164,147];s=[216,147];line([151,160],[238,160],9,steel)}
+    knee=step(h,i===3?180:90,45);ankle=step(knee,(i===3?180:90)+92*u,46);
+    arm=i===3?30:70;fore=i===3?90:90
+  }
+  if(i===10){ankle[1]-=11*u;knee[1]-=11*u;h[1]-=11*u;s[1]-=11*u}
+  if(has(7,101)){
+    s=[94,i===7?146:193];h=step(s,(i===7?46:4)-(i===7?62:34)*u,52);
+    ankle=[200,205];knee=step(h,-Math.acos(Math.min(1,Math.hypot(200-h[0],205-h[1])/92))*180/Math.PI+Math.atan2(205-h[1],200-h[0])*180/Math.PI,46);
+    if(i===7){line([63,160],[114,160],9,steel);weight(h)}arm=5;fore=0
+  }
+  if(has(12,18)){
+    h=[158,133];line([158,146],[158,208],9,steel);
+    let angle=i===12?119+55*u:142;
+    knee=step(h,angle,45);ankle=step(knee,angle,46);
+    s=step(h,i===12?0:39-77*u,52);arm=110;fore=190
+  }
+  if(hanging){
+    arm=i===53?90+60*u:-90+73*u;fore=i===53?90-60*u:-90-73*u;
+    s=[157,(i===53?83-33*cos(60*u*Math.PI/180)*2+48:28+66*cos(73*u*Math.PI/180))];
+    h=step(s,90,52);knee=step(h,90,45);ankle=step(knee,150,46);
+    line([128,i===53?131:28],[185,i===53?131:28],6,steel)
+  }
+  if(bench){
+    h=[158,150];s=[210,150];knee=[113,150];ankle=[113,196];line([121,164],[234,164],10,steel);
+    arm=-90-88*u;fore=-90+68*u;
+    if(i===55){arm=-75;fore=-90+103*u}
+    if(has(40,22)){
+      line([160,58],[160,177],28,steel);
+      torso([160,160],[160,108]);
+      for(let side of [-1,1]){
+        let shoulder=[160+side*14,108],e=step(shoulder,90-side*(12+67*u),38);
+        line([160,108],shoulder,15,pale);
+        let hand=step(e,90-side*(-32+87*u),34);
+        limb(shoulder,e,hand,accent,12);weight(hand)
+      }
+      return;}
+  }
+  if(i===63){
+    ankle=[232,193];knee=step(ankle,-106-60*u,46);h=step(knee,142+40*u,45);
+    s=step(h,-63-38*u,52);line([64,207],[243,207],5,steel)
+  }
+  if(i===41){
+    let tilt=-23+18*u;ankle=[70,206];knee=step(ankle,tilt,45);h=step(knee,tilt,45);s=step(h,tilt,52);
+    arm=90+Math.acos((208-s[1])/66)*180/Math.PI;fore=180-arm
+  }
+  if(has(8,9)){front=true;h=[160,150];s=[160,98]}
+  if(has(14,17,19,42,44,63)){arm=(seated?10:84)+90*u;fore=seated?-20*u:83}
+  if(has(15,16)){arm=-90-112*u;fore=-90+32*u}
+  if(has(20,21)){arm=90-90*u;fore=0;if(i===21)front=true}
+  if(has(23,45,46)){front=true;arm=5-74*u;fore=-90}
+  if(has(24,47)){front=true;arm=85-85*u;fore=arm-8}
+  if(i===25){front=true;arm=90-99*u;fore=90+62*u}
+  if(has(26,27,33,48,49,50,51,52)){arm=has(33,51)?49:82;fore=arm-131*u}
+  if(has(28,29,30,31)){arm=90;fore=-15+104*u}
+  if(has(32,54,56)){arm=-94;fore=-210+120*u}
+  if(i===58){arm=169;fore=85+84*u}
+  if(has(5,6,34)){arm=62+31*u;fore=-110+31*u}
+  if(has(36,37)){arm=79+16*u;fore=arm}
+  if(has(0,1)){arm=53;fore=68}
 
+  if(i===21){arm=15+67*u;fore=arm+37*u}
+
+  if(i===65){arm=-60+170*u;fore=arm+12}
+  if(has(59,60,61,62,64,66)){
+    for(let sign of [-1,1]){
+      let p=a+(sign===1?0:Math.PI),cycle=has(61,62,66);
+      let foot=cycle?[h[0]+(i===62?66:34)+18*cos(p),h[1]+(i===62?14:35)+18*sin(p)]:[160+35*cos(p),192+13*sin(p)];
+      let k=step(h,Math.atan2(foot[1]-h[1],foot[0]-h[0])*180/Math.PI-Math.acos(Math.min(1,Math.hypot(foot[1]-h[1],foot[0]-h[0])/92))*180/Math.PI,46);
+      limb(h,k,foot,sign===1?accent:far,15);
+      let e=step(s,i===66?44+35*cos(p):cycle?44:90+37*cos(p),33);limb(s,e,step(e,i===66?-30+25*cos(p):cycle?-9:9+37*cos(p),33),sign===1?blue:far,11)
+    }
+    torso(h,s);return
+  }
+  if(i===35||i===4)limb(h,i===4?[160,158]:[105,166+27*u],i===4?[160,205]:[63,205],far,15);
+  if(!front||bench)limb(h,knee,ankle,lower?accent:far,16);
+  else for(let sign of [-1,1]){
+    let spread=has(8,9)?(i===8?u:1-u)*40:8;
+    let k=[h[0]+sign*(12+spread),h[1]+(seated?12:45)];
+    limb(h,k,[k[0]+sign*3,k[1]+44],lower?accent:far,15)
+  }
+  torso(h,s);
+  for(let sign of front?[-1,1]:[1]){
+    let pivot=[s[0]+(front?sign*13:0),s[1]],e=step(pivot,sign===1?arm:180-arm,33),hand=step(e,sign===1?fore:180-fore,33);
+    if(front)line(s,pivot,14,pale);
+    limb(pivot,e,hand,lower?pale:accent,11);
+    if(has(5,6,34,35,36,37,38,39,40,42,44,45,46,47,48,49,50,51,52,54,55,56,57,58))weight(has(5,6,34)?s:hand);
+  }
+}
+function openTechnique(i){
+  const [name,muscle,start,move,error,frames]=techniques[i];
+  const still=i>=79&&![92,93].includes(i);
+  const sheet=document.createElement('dialog');
+  sheet.className='tech-sheet';sheet.setAttribute('aria-labelledby','tech-title');
+  sheet.innerHTML='<button class="tech-close" aria-label="Закрыть">×</button><small>ТЕХНИКА</small><h2 id="tech-title">'+esc(name)+'</h2><strong>'+esc(muscle)+'</strong>'+
+    '<div class="tech-nav"><button aria-pressed="true">'+(still?'Удержание':'Движение')+'</button><button>Кадры · '+frames.length+'</button></div>'+
+    '<div class="tech-frame"><canvas width="640" height="460"></canvas><div class="tech-caption"></div></div>'+
+    '<div class="tech-tools"><button aria-label="Пауза"></button><input type="range" min="0" max="1000" value="0" aria-label="Положение в цикле"><button aria-label="Скорость">1×</button></div>'+
+    '<div class="tech-photos"></div><p><b>01</b>'+esc(start)+'</p><p><b>02</b>'+esc(move)+'</p><aside><b>Важно</b> '+esc(error)+'</aside><footer></footer>';
+  document.body.appendChild(sheet);
+  const find=q=>sheet.querySelector(q), canvas=find('canvas'), ctx=canvas.getContext('2d');
+  ctx.scale(2,2);
+  const [motion,photos]=sheet.querySelectorAll('.tech-nav button'), [play,speed]=sheet.querySelectorAll('.tech-tools button');
+  const range=find('input'), choices=find('.tech-photos'), caption=find('.tech-caption');
+  let t=0,last=0,rate=1,raf=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,photo=false,index=0;
+  let labels=({69:['Гребок','Скольжение'],70:['Пронос','Вход рук'],72:['Батт','Спина','Брасс','Кроль'],100:['Спереди','Сбоку']})[i]||frames.map((_,j)=>'Кадр '+(j+1));
+  function showFrame(j){
+    index=j;
+    sheet.querySelectorAll('img').forEach((el,k)=>el.classList.toggle('visible-frame',k===j));
+    choices.querySelectorAll('button').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===j)));
+  }
+  function loadFrames(){
+    if(find('img'))return;
+    techMedia=techMedia||JSON.parse(document.getElementById('tech-media').textContent);
+    frames.forEach((key,j)=>{
+      const img=new Image();img.src='data:image/webp;base64,'+techMedia[key];img.alt=name+' · '+labels[j];
+      if(i===82)img.style.transform='scaleX(-1)';
+      find('.tech-frame').appendChild(img);
+      if(frames.length>1){
+        const button=document.createElement('button');button.textContent=labels[j];button.onclick=()=>showFrame(j);choices.appendChild(button)
+      }
+    });
+    showFrame(index)
+  }
+  function draw(){
+    range.value=Math.round(t*1000);
+    if(photo)return;
+    if(still){
+      caption.style.borderBottom='3px solid #c2fa64';
+      caption.style.width=(50+65*(1-Math.cos(t*Math.PI*2)))+'px';
+      caption.textContent=t<.5?'Вдох':'Выдох';}
+    else {
+      techniquePose(ctx,i,t);
+      caption.textContent=i===72?labels[Math.min(3,Math.floor(t*4))]:'';
+    }
+  }
+  function tick(now){
+    if(!sheet.open||!playing||photo)return;
+    if(last)t=(t+Math.min(80,now-last)*rate/(still?6400:i===72?12000:3600))%1;
+    last=now;draw();raf=requestAnimationFrame(tick)
+  }
+  function sync(){
+    cancelAnimationFrame(raf);last=0;
+    play.textContent=playing?'Ⅱ':'▶';play.setAttribute('aria-label',playing?'Пауза':'Продолжить');
+    draw();if(playing&&!photo)raf=requestAnimationFrame(tick)
+  }
+  function mode(value){
+    photo=value;
+    if(photo||still)loadFrames();
+    sheet.classList.toggle('show-photos',photo);
+    canvas.hidden=photo||still;caption.hidden=photo;
+    motion.setAttribute('aria-pressed',String(!photo));photos.setAttribute('aria-pressed',String(photo));
+    find('footer').textContent=photo||still?(frames[0].includes('-')?'Фото · Free Exercise DB / yuhonas':'ИИ-иллюстрация · ориентир для позы'):'Схема движения · оборудование показано условно';
+    sync()
+  }
+  motion.onclick=()=>mode(false);photos.onclick=()=>mode(true);
+  play.onclick=()=>{playing=!playing;sync()};
+  speed.onclick=()=>{rate=rate===1?.5:1;speed.textContent=rate===1?'1×':'0,5×'};
+  range.oninput=()=>{playing=false;t=Number(range.value)/1000;sync()};
+  find('.tech-close').onclick=()=>sheet.close();
+  sheet.onclick=e=>{if(e.target===sheet){let r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()}};
+  sheet.onclose=()=>{cancelAnimationFrame(raf);sheet.remove()};
+  sheet.showModal();mode(false)
+}
 function exTitle(ex) { return (isStyleDrill(ex.name) && ex.style) ? (ex.name + ' · ' + ex.style) : ex.name; }
 function makeExFromEntry(e) {
   var name = (typeof e === 'string') ? e : e.name;

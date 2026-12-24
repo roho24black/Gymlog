@@ -971,6 +971,10 @@ body button.tech-open{margin-left:auto;display:grid;place-items:center;flex:none
 .tech-tools button:first-child,.tech-photos button[aria-pressed=true]{background:#c2fa64;color:#151813}
 .tech-photos button{flex:1}
 .tech-sheet aside b{color:inherit;margin-right:4px}
+.tech-frame video{grid-area:1/1;width:100%;height:auto;max-height:36dvh;object-fit:contain;align-self:center;aspect-ratio:16/9;background:#080a0c}
+.tech-frame video:not([hidden])~img,.tech-frame video[hidden]{display:none}
+.tech-sheet footer a{color:inherit;text-decoration:underline}
+.tech-sheet .tech-nav button{flex:1}
 </style>
 </head>
 <body>
@@ -1464,6 +1468,7 @@ function techniquePose(ctx,i,t){
     if(has(5,6,34,35,36,37,38,39,40,42,44,45,46,47,48,49,50,51,52,54,55,56,57,58))weight(has(5,6,34)?s:hand);
   }
 }
+const techniqueClips={"21": [87, "https://wger.de/media/exercise-video/1694/f6e35627-9e39-4feb-92be-21e7837afe0c.MP4"], "1": ["leg-press"], "3": ["leg-extension"], "4": [211, "https://wger.de/media/exercise-video/365/61c8c988-2a61-4254-b992-52f68b822eff.mp4"], "5": [215, "https://wger.de/media/exercise-video/367/514f8af8-876e-43c5-9b44-54c984d94f88.mp4"], "6": ["machine-hack-squat"], "7": [149, "https://wger.de/media/exercise-video/1747/562c66ec-4428-4fad-9b6f-802270d6f81a.mp4"], "8": ["barbell-hip-thrust"], "9": ["hip-abduction-machine"], "10": ["hip-adduction-machine"], "11": ["standing-machine-calf-raise"], "12": ["seated-calf-raise"], "14": [243, "https://wger.de/media/exercise-video/477/ad0da0a4-fe77-4c21-ba44-abb85a603f5f.mp4"], "15": ["seated-cable-row"], "16": ["lat-pull-down"], "17": ["v-bar-pull-down"], "18": [100, "https://wger.de/media/exercise-video/380/ecf00a6d-4f92-4ee6-88eb-dbc4ba613120.mp4"], "19": ["hyperextension"], "22": ["cable-crossovers-bent-over"], "24": [116, "https://wger.de/media/exercise-video/543/e21ae756-5ae8-4616-95d5-5f084b335db1.mp4"], "25": ["two-arm-cable-lateral-raise"], "27": ["cable-curl"], "28": [134, "https://wger.de/media/exercise-video/275/aa8b1e86-f7ab-45c1-8bc7-19275b47cacb.mp4"], "29": [175, "https://wger.de/media/exercise-video/660/be6eded8-0bbb-4590-8240-07fc3f1fee36.MP4"], "30": ["cable-tricep-extension-with-v-bar"], "31": [137, "https://wger.de/media/exercise-video/1900/007caf9d-6be0-4e9e-8b72-577a666d23e5.MP4"], "33": [139, "https://wger.de/media/exercise-video/1513/fd300c18-73e5-4441-a863-833e5bde49a2.MP4"], "34": ["ez-bar-preacher-curl"], "35": ["barbell-back-squat"], "36": [207, "https://wger.de/media/exercise-video/205/8b5acf7e-0e22-46d8-b5a9-6f7b4b94cfc5.mp4"], "37": ["deadlifts"], "38": [180, "https://wger.de/media/exercise-video/507/b683ff23-5eb7-4631-bd82-12ca7cd61165.mp4"], "39": ["barbell-bench-press"], "40": ["dumbbell-bench-press"], "41": ["dumbbell-flys"], "42": ["push-up"], "43": ["bent-over-row"], "44": ["wide-grip-pull-up"], "45": ["tripod-dumbbell-row"], "46": ["military-press"], "47": ["seated-dumbbell-press"], "48": ["dumbbell-lateral-raise"], "49": ["alternating-standing-dumbbell-curl"], "50": ["standing-barbell-curl"], "51": ["standing-hammer-curl"], "52": ["concentration-curl"], "54": [240, "https://wger.de/media/exercise-video/194/7bd969ea-a602-420b-ab92-607388f2f91b.mp4"], "56": ["ez-bar-skullcrusher"], "57": ["two-arm-dumbbell-extension"], "58": ["close-grip-bench-press"], "59": ["tricep-kickback"], "64": ["concept-2-rowing-machine"], "92": ["superman"], "93": ["dead-bug"], "96": ["lying-floor-leg-raise"], "102": ["bodyweight-glute-bridge"], "69": ["Front_Crawl_Underwater"], "70": ["Distance_Breaststroke"], "71": ["Butterfly_stroke_from_above"], "72": ["Backstroke_Underwater"], "68": ["Front_Crawl_Underwater"], "74": ["Front_Crawl_Underwater"], "79": ["Front_Crawl_Underwater"], "73": ["medley"]};
 function openTechnique(i){
   const [name,muscle,start,move,error,frames]=techniques[i];
   const still=i>=79&&![92,93].includes(i);
@@ -1516,28 +1521,59 @@ function openTechnique(i){
     if(last)t=(t+Math.min(80,now-last)*rate/(still?6400:i===72?12000:3600))%1;
     last=now;draw();raf=requestAnimationFrame(tick)
   }
+  const number=i+1, clip=techniqueClips[number],video=document.createElement('video'),tab=document.createElement('button');
+  let watching=false,failed=false;
+  video.loop=true;video.muted=true;video.defaultMuted=true;video.playsInline=true;video.hidden=true;
+  video.setAttribute('aria-label',name);
+  tab.textContent='Видео';
+  if(clip){motion.before(tab);canvas.after(video);tab.onclick=()=>mode('video')}
+  function credit(){
+    const link=(href,title)=>'<a target="_blank" rel="noopener noreferrer" href="'+href+'">'+title+'</a>';
+    let source=clip[0];
+    const note=({36:'Вариант с шагом. ',68:'Пример разминки кролем. ',74:'Кроль на рабочем отрезке. ',79:'Пример заминки кролем. ',92:'Задержись в верхней точке. ',96:'Удерживай ноги на выбранной высоте. ',102:'Задержись в верхней точке. '})[number]||'';
+    const license=link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0');
+    if(clip[1])return note+link(clip[1],'Goulart · wger')+' · фрагмент без звука · '+license;
+    if(number>=68&&number<=79){
+      const ids=number===73?[71,72,70,69]:[number];
+      return note+'It is a wonderful world · '+ids.map(n=>link('https://commons.wikimedia.org/wiki/File:'+techniqueClips[n][0]+'.webm','Wikimedia '+n)).join(' · ')+' · фрагменты без звука · '+license
+    }
+    return note+link('https://github.com/namnq/workout-free-videos','GymPlan · CC0')+' · '+source.replaceAll('-',' ')
+  }
   function sync(){
     cancelAnimationFrame(raf);last=0;
     play.textContent=playing?'Ⅱ':'▶';play.setAttribute('aria-label',playing?'Пауза':'Продолжить');
-    draw();if(playing&&!photo)raf=requestAnimationFrame(tick)
+    if(watching){
+      video.playbackRate=rate;
+      if(playing)video.play().catch(e=>{if(watching&&sheet.open&&e.name==='NotAllowedError'){playing=false;sync()}});
+      else video.pause();
+      return
+    }
+    video.pause();draw();if(playing&&!photo)raf=requestAnimationFrame(tick)
   }
   function mode(value){
-    photo=value;
-    if(photo||still)loadFrames();
+    watching=value==='video';photo=value===true;
+    video.hidden=!watching;
+    if(watching&&!video.hasAttribute('src'))video.src='loops/'+([68,74,79].includes(number)?69:number)+'.mp4';
+    if(photo||(still&&!watching))loadFrames();
     sheet.classList.toggle('show-photos',photo);
-    canvas.hidden=photo||still;caption.hidden=photo;
-    motion.setAttribute('aria-pressed',String(!photo));photos.setAttribute('aria-pressed',String(photo));
-    find('footer').textContent=photo||still?(frames[0].includes('-')?'Фото · Free Exercise DB / yuhonas':'ИИ-иллюстрация · ориентир для позы'):'Схема движения · оборудование показано условно';
+    canvas.hidden=photo||still||watching;caption.hidden=photo||watching;
+    tab.setAttribute('aria-pressed',String(watching));motion.setAttribute('aria-pressed',String(!photo&&!watching));photos.setAttribute('aria-pressed',String(photo));
+    if(watching)find('footer').innerHTML=credit();
+    else find('footer').textContent=(failed?'Видео недоступно. ':'')+(photo||still?(frames[0].includes('-')?'Фото · Free Exercise DB / yuhonas':'ИИ-иллюстрация · ориентир для позы'):'Схема движения · оборудование показано условно');
+    range.value=watching&&video.duration?video.currentTime/video.duration*1000:0;
     sync()
   }
+  video.onerror=()=>{if(!sheet.open)return;failed=true;video.removeAttribute('src');if(watching)mode(false)};
+  video.onloadeddata=()=>{failed=false};
+  video.ontimeupdate=()=>{if(watching&&video.duration)range.value=video.currentTime/video.duration*1000};
+  video.onclick=play.onclick=()=>{playing=!playing;sync()};
   motion.onclick=()=>mode(false);photos.onclick=()=>mode(true);
-  play.onclick=()=>{playing=!playing;sync()};
-  speed.onclick=()=>{rate=rate===1?.5:1;speed.textContent=rate===1?'1×':'0,5×'};
-  range.oninput=()=>{playing=false;t=Number(range.value)/1000;sync()};
+  speed.onclick=()=>{rate=rate===1?.5:1;video.playbackRate=rate;speed.textContent=rate===1?'1×':'0,5×'};
+  range.oninput=()=>{playing=false;const pos=Number(range.value)/1000;if(watching){if(video.duration)video.currentTime=pos*video.duration}else t=pos;sync()};
   find('.tech-close').onclick=()=>sheet.close();
   sheet.onclick=e=>{if(e.target===sheet){let r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()}};
-  sheet.onclose=()=>{cancelAnimationFrame(raf);sheet.remove()};
-  sheet.showModal();mode(false)
+  sheet.onclose=()=>{cancelAnimationFrame(raf);video.pause();video.onerror=null;video.removeAttribute('src');video.load();sheet.remove()};
+  sheet.showModal();mode(clip?'video':false)
 }
 function exTitle(ex) { return (isStyleDrill(ex.name) && ex.style) ? (ex.name + ' · ' + ex.style) : ex.name; }
 function makeExFromEntry(e) {

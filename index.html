@@ -646,6 +646,101 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .live-list .set-row.warmup-row{opacity:.85}
 .live-list .set-row.failed-row .set-cell{color:var(--red)}
 .live-list .set-row.failed-row{background:#f43f5e12}
+
+/* Training history */
+#pg-calendar{--side:16px}
+#pg-calendar .cal-nav{padding:16px var(--side);gap:7px}
+.cal-nav .cal-month{font-size:clamp(20px,5.8vw,28px);letter-spacing:-.7px}
+.cal-nav .cal-arrow{width:36px;height:36px;border-radius:50%;background:var(--card)}
+.today-link{border:none;background:none;color:var(--acc);font:inherit;font-weight:650;font-size:13px;cursor:pointer;padding:9px 4px}
+#cal-stat{display:flex;gap:8px;padding:0 var(--side) 12px}
+#cal-stat div{flex:1;background:var(--card);border-radius:16px;padding:12px 14px;font-size:12px;border:1px solid var(--brd)}
+#cal-stat b{display:block;font-size:25px;line-height:1.15;letter-spacing:-.8px;margin-bottom:3px;color:var(--acc)}
+#cal-stat div:nth-child(2) b{color:var(--blu)}
+#cal-stat div:last-child b{color:var(--pur)}
+#cal-grid{padding:0 var(--side) 14px;gap:5px}
+#cal-grid .cal-cell{font:600 15px -apple-system,BlinkMacSystemFont,sans-serif;position:relative;cursor:pointer;min-width:0;border:none;border-radius:14px;background:transparent;color:#676e76;max-height:58px}
+#cal-grid .cur{color:var(--txt);background:#191c1f}
+#cal-grid .has-w{background:#283223;color:#d9ffa1}
+#cal-grid .water{background:#172e3b;color:#8bdaff}
+#cal-grid .rest-day{background:#24272b;color:var(--sub)}
+#cal-grid .planned-day{color:#d1bfff;box-shadow:inset 0 0 0 1px #a78bfa70;background:#262232}
+#cal-grid .today{outline:1.5px solid var(--acc);outline-offset:-2px}
+#cal-grid .sel .day-dots i{box-shadow:0 0 0 1px #1116}
+.day-dots{position:absolute;bottom:10%;display:flex;gap:3px}
+.day-dots i{width:5px;height:5px;border-radius:50%}
+#cal-legend{gap:8px 13px;padding:0 var(--side) 16px}
+#cal-detail{max-width:560px;margin:auto;padding:0 var(--side)}
+#cal-detail .cal-detail{border-radius:22px;padding:16px;margin:0}
+.cal-det-title{font-size:21px;letter-spacing:-.5px}
+.history-name{font-size:17px;font-weight:700;overflow-wrap:anywhere;letter-spacing:-.3px}
+.history-name small{display:block;margin:16px 0 4px;color:var(--acc);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.history-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:10px 0 13px}
+.history-actions button{background:var(--card2);border:1px solid var(--brd2);font:600 12px -apple-system,sans-serif;color:var(--sub);padding:10px 4px;border-radius:11px;cursor:pointer}
+.history-actions .share{background:var(--acc);color:var(--acc-txt)}
+.history-actions .delete{color:#ff8494}
+.cal-ex-name{overflow-wrap:anywhere}
+.cal-ex-meta{flex-shrink:0;font-variant-numeric:tabular-nums}
+.cal-detail .btn{justify-content:center;padding:11px 6px}
+#prog-body .sec-title{font-size:30px;margin:4px 0 16px}
+.progress-tabs{display:flex;padding:4px;background:var(--card);border-radius:18px;margin-bottom:16px}
+.progress-tabs button{font:650 13px -apple-system,sans-serif;cursor:pointer;flex:1;border:0;height:37px;background:none;color:var(--sub);border-radius:14px}
+.progress-tabs [aria-pressed=true]{background:var(--acc);color:var(--acc-txt)}
+.rhythm{border:1px solid var(--brd2);border-radius:23px;background:linear-gradient(125deg,#2c3621,#1a1e1e 74%);padding:18px;margin-bottom:12px}
+.rhythm header,.rhythm footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--sub)}
+.rhythm header b{color:var(--txt);font-size:16px;letter-spacing:-.4px}
+.rhythm strong{font-size:46px;color:var(--acc);letter-spacing:-2px;line-height:1.2;margin-right:8px}
+.rhythm p{font-size:14px;color:#e1e7de;margin:10px 0 12px}
+.rhythm-days{display:grid;grid-template-columns:repeat(14,1fr);gap:5px;margin-bottom:9px}
+.rhythm-days button{height:42px;border-radius:7px;background:#ffffff13;border:0;cursor:pointer;padding:0}
+.rhythm-days .trained{background:var(--acc)}
+.rhythm-days button:last-child{outline:1px solid var(--acc);outline-offset:2px}
+#prog-body .chart-box{border-radius:21px;padding:16px}
+#prog-body .chart-title{color:var(--txt);font-size:16px;letter-spacing:-.3px;margin-bottom:14px}
+#prog-body .stat-box{text-align:left;padding:14px;border-radius:18px;min-width:0}
+#prog-body .stat-num{font-size:clamp(22px,6.2vw,28px);letter-spacing:-.8px;overflow-wrap:anywhere}
+#prog-body .stat-lbl{font-size:12px;text-transform:none;letter-spacing:0;color:var(--sub)}
+#prog-body .chart-box .stat-box{background:var(--card2)}
+#prog-body .chart-box input{min-width:0}
+#prog-body .prog-chip,#card-opts-ov .prog-chip{min-height:36px}
+#card-bg-chips>div,#prog-body [id$="-chips"]>div{flex-wrap:wrap}
+#card-opts-ov,#wkt-summary-ov{backdrop-filter:blur(8px)}
+#wkt-summary-ov>div{max-height:90dvh;overflow:auto}
+.summary-title{font-size:26px;font-weight:800;letter-spacing:-.8px;overflow-wrap:anywhere;margin:7px 0 16px}
+#card-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+#card-gallery>div:first-child{grid-column:1/-1;width:78%;justify-self:center}
+#card-gallery img{height:100%;object-fit:contain}
+#card-gallery>div>div:first-child{border-radius:18px!important}
+#card-opts-ov button{cursor:pointer}
+#card-fmt-chips button{flex:1}
+#card-opts-ov .prog-chip{font-size:13px!important}
+.plan-card,.wkt-idle-card{border-radius:20px;background:linear-gradient(115deg,#23272b,var(--card));border:1px solid var(--brd2)}
+@media(max-width:365px){
+  #pg-calendar{--side:10px}
+  #cal-grid{gap:4px}
+  #cal-grid .cal-cell{font-size:13px;border-radius:11px}
+  #cal-stat div{padding:10px}
+  .cal-nav .cal-arrow{width:30px;height:30px}
+  .cal-nav .cal-month{font-size:18px}
+  .rhythm{padding:14px}
+  .rhythm-days{gap:4px}
+  #prog-body .chart-box{padding:12px}
+}
+#wkt-summary-ov .stat-box{padding:12px 4px;background:var(--card2);min-width:0}
+#wkt-summary-ov .stat-lbl{font-size:10px;text-transform:none;overflow-wrap:anywhere;letter-spacing:0}
+#wkt-summary-ov .stat-num{font-size:21px;overflow-wrap:anywhere}
+.all-time{font-size:17px;font-weight:750;letter-spacing:-.4px;margin:20px 0 10px}
+#cal-legend:empty{display:none}
+.history-actions button:nth-child(odd):last-child{grid-column:1/-1}
+@media(min-width:380px){
+  .history-actions{display:flex}
+  .history-actions button{flex:1}
+}
+#prog-body .stat-num span{margin-left:3px}
+#prog-body .chart-box .btn{justify-content:center}
+#card-opts-ov>div>div:nth-child(2){scroll-padding-top:8px}
+#card-gallery>div:first-child img{max-height:55vh}
+#card-gallery>div:first-child [id^="card-tpl-img-"]{max-height:55vh}
 </style>
 </head>
 <body>
@@ -660,15 +755,13 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <div id="pg-workout" class="page on"></div>
 
 <div id="pg-calendar" class="page">
-  <div style="max-width:560px;margin:0 auto;padding-top:8px">
-    <div style="padding:0 14px 4px"><div class="sec-badge">Журнал</div></div>
-  </div>
   <div class="cal-nav">
     <div class="cal-month" id="cal-month-lbl"></div>
-    <button class="cal-arrow" onclick="calShift(-1)">
+    <button class="today-link" onclick="openWeekDay(todayStr())">Сегодня</button>
+    <button class="cal-arrow" aria-label="Предыдущий месяц" onclick="calShift(-1)">
       <svg width="9" height="15" viewBox="0 0 12 20" fill="none"><path d="M10 2L2 10l8 8" stroke="#a1a1aa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <button class="cal-arrow" onclick="calShift(1)">
+    <button class="cal-arrow" aria-label="Следующий месяц" onclick="calShift(1)">
       <svg width="9" height="15" viewBox="0 0 12 20" fill="none"><path d="M2 2l8 8-8 8" stroke="#a1a1aa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
   </div>
@@ -1116,7 +1209,7 @@ var PLAN_WKT   = null; // {date, wid} — план, открытый для ре
 var WKT_START = null;
 var WKT_TIMER_ID = null;
 var CAL_YEAR, CAL_MONTH;
-var SEL_DATE = null;
+var SEL_DATE = todayStr();
 var OPEN_EX = {};
 var REST_SEC = 0, REST_TOTAL = 45, REST_RUNNING = false, REST_ID = null;
 var TMR = null, TMR_AC = null;
@@ -2605,7 +2698,7 @@ function finishWorkout() {
     if (prog && prog.days.length) ST.activeProgram.cursorIdx = (wkt.programCursor + 1) % prog.days.length;
   }
   saveST();
-  var summary = wkt ? buildWorkoutSummary(wkt) : null;
+  var summary = wkt ? buildWorkoutSummary(wkt, ACTIVE_WKT.date) : null;
   var delta = summary ? buildSummaryDelta(summary, ACTIVE_WKT.date) : null;
   var hardHint = wkt ? hardDayHint(wkt) : '';
   ACTIVE_WKT = null; WKT_START = null;
@@ -2622,7 +2715,7 @@ function shareActiveWorkoutCard() {
   var ref = curWktRef(); if (!ref) return;
   openShareCardSheet(function(){
     var wkt = getWkt(ref.date, ref.wid);
-    return wkt ? buildWorkoutSummary(wkt) : null;
+    return wkt ? buildWorkoutSummary(wkt, ref.date) : null;
   });
 }
 // Same, but for any past (already-finished) workout, reachable from its Calendar row —
@@ -2630,7 +2723,7 @@ function shareActiveWorkoutCard() {
 function shareCalWorkoutCard(ds, wid) {
   openShareCardSheet(function(){
     var wkt = getWkt(ds, wid);
-    return wkt ? buildWorkoutSummary(wkt) : null;
+    return wkt ? buildWorkoutSummary(wkt, ds) : null;
   });
 }
 // If every RPE-rated set today came in at RPE>=9, the session was maximally hard —
@@ -2661,7 +2754,7 @@ function autoExportIfDue() {
     saveST();
   } catch (e) {}
 }
-function buildWorkoutSummary(wkt) {
+function buildWorkoutSummary(wkt, date) {
   var sets = 0, vol = 0, prs = [], exercises = [], totalCardioKm = 0, totalSwimM = 0, totalBwReps = 0;
   (wkt.exercises||[]).forEach(function(ex){
     var cardio = isCardio(ex.name), swim = isSwim(ex.name), stat = isStatic(ex.name);
@@ -2702,7 +2795,7 @@ function buildWorkoutSummary(wkt) {
   // endTime isn't set yet on an in-progress workout (card can now be shared mid-session) —
   // fall back to elapsed-so-far instead of showing 0 minutes.
   var durMs = wkt.startTime ? ((wkt.endTime || Date.now()) - wkt.startTime) : 0;
-  return {sets:sets, vol:vol, prs:prs, durMs:durMs, name:wkt.name||'Тренировка', loc:wkt.loc, exercises:exercises, note:wkt.note||'',
+  return {date:date || todayStr(), sets:sets, vol:vol, prs:prs, durMs:durMs, name:wkt.name||'Тренировка', loc:wkt.loc, exercises:exercises, note:wkt.note||'',
           totalCardioKm:totalCardioKm, totalSwimM:totalSwimM, totalBwReps:totalBwReps};
 }
 // Most recent other finished workout with the same name — used to show a vs-last-time
@@ -2745,23 +2838,23 @@ function showWorkoutSummary(sum, delta, hardHint) {
   ov.id = 'wkt-summary-ov';
   ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9500;display:flex;align-items:flex-end;justify-content:center';
   var durMin = Math.round(sum.durMs/60000);
+  var metric = pickHeroStat(sum);
+  if (sum.vol > 0) metric = [Math.round(sum.vol).toLocaleString('ru-RU'), 'Объём, кг'];
   var prsHtml = sum.prs.length
     ? '<div style="margin-top:14px">' + sum.prs.map(function(p){
         return '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px">🔥 <span style="flex:1;color:var(--txt);font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(p.name)+'</span><span style="color:var(--ylw);font-weight:700;flex-shrink:0">'+nf(p.w)+' кг × '+p.r+'</span></div>';
       }).join('') + '</div>'
     : '';
   ov.innerHTML = '<div style="background:var(--card);border-radius:20px 20px 0 0;width:100%;max-width:480px;box-sizing:border-box;padding:22px 20px calc(env(safe-area-inset-bottom) + 20px)">' +
-    '<div style="font-size:18px;font-weight:800;margin-bottom:4px">Тренировка завершена 🎉</div>' +
-    '<div style="font-size:13px;color:var(--sub);margin-bottom:16px">Отличная работа!</div>' +
-    '<div style="display:flex;gap:10px">' +
-      '<div style="flex:1;background:var(--card2);border-radius:12px;padding:12px;text-align:center"><div style="font-size:20px;font-weight:800">'+durMin+'</div><div style="font-size:10px;color:var(--mut);text-transform:uppercase;margin-top:2px">Минут</div></div>' +
-      '<div style="flex:1;background:var(--card2);border-radius:12px;padding:12px;text-align:center"><div style="font-size:20px;font-weight:800;color:var(--ylw)">'+fmtVol(Math.round(sum.vol))+'</div><div style="font-size:10px;color:var(--mut);text-transform:uppercase;margin-top:2px">Кг объём</div></div>' +
-      '<div style="flex:1;background:var(--card2);border-radius:12px;padding:12px;text-align:center"><div style="font-size:20px;font-weight:800;color:var(--blu)">'+sum.sets+'</div><div style="font-size:10px;color:var(--mut);text-transform:uppercase;margin-top:2px">Подходов</div></div>' +
-    '</div>' +
+    '<div class="sec-badge">Тренировка завершена</div><div class="summary-title">'+esc(sum.name)+'</div>' +
+    '<div style="display:flex;gap:6px">'+
+    statCard(durMin,'Минут',null,'var(--txt)')+
+    statCard(metric[0],metric[1],null,'var(--acc)')+
+    (metric[1] === 'ПОДХОДОВ' ? statCard(sum.exercises.length,'Упражнений',null,'var(--blu)') : statCard(sum.sets,'Подходов',null,'var(--blu)'))+'</div>'+
     summaryDeltaHtml(delta) +
     prsHtml +
     (hardHint ? '<div style="background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.28);border-radius:var(--r);padding:10px 12px;margin-top:12px;font-size:12px;color:var(--sub)">'+hardHint+'</div>' : '') +
-    '<button id="wkt-share-card-btn" style="width:100%;height:46px;border-radius:14px;background:var(--card2);border:1px solid var(--brd2);color:var(--txt);font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:14px">📸 Поделиться карточкой</button>' +
+    '<button id="wkt-share-card-btn" style="width:100%;height:46px;border-radius:14px;background:var(--card2);border:1px solid var(--brd2);color:var(--txt);font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:14px">Поделиться карточкой</button>' +
     '<button onclick="document.getElementById(\'wkt-summary-ov\').remove()" style="width:100%;height:48px;border-radius:14px;background:var(--acc);border:none;color:#0a0a0a;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:10px">Готово</button>' +
     '</div>';
   document.body.appendChild(ov);
@@ -2826,10 +2919,13 @@ var CARD_BG_PRESETS = [
 var BG_PRESET_IMPL = {
   dark: function(ctx, W, H) {
     var grad = ctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, '#0a0a12'); grad.addColorStop(1, '#14141f');
+    grad.addColorStop(0, '#202528'); grad.addColorStop(1, '#0d0f11');
     ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = 'rgba(34,197,94,0.07)';
-    ctx.beginPath(); ctx.arc(W-40, 40, 280, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#ffffff0d';
+    ctx.lineWidth = 3;
+    for (var r = 70; r <= 550; r += 22) {
+      ctx.beginPath(); ctx.arc(W+20, -45, r, 0, Math.PI*2); ctx.stroke();
+    }
   },
   vivid: function(ctx, W, H) {
     var grad = ctx.createLinearGradient(0, 0, W, H);
@@ -2851,98 +2947,67 @@ var BG_PRESET_IMPL = {
   }
 };
 
-// ── Classic: header stat tiles + a plain exercise list ──
 function classicContentHeight(sum) {
-  var noteExtra = sum.note ? 34 : 0;
-  var sy0 = 244 + noteExtra, sh = 138;
-  var contentY = sy0 + sh + 50;
-  if (sum.exercises && sum.exercises.length) {
-    contentY += 38;
-    sum.exercises.forEach(function(e){ contentY += 44 + (e.sub ? e.sub.length : 0)*26; });
-  }
-  if (sum.prs && sum.prs.length) contentY += 14 + 34 + sum.prs.length*50;
-  return contentY;
+  var height = 542 + (sum.note ? 42 : 0);
+  (sum.exercises || []).forEach(function(e){ height += 69 + (e.sub || []).length * 32; });
+  if (sum.prs && sum.prs.length) height += 66 + sum.prs.length * 52;
+  return height;
 }
+
 function drawClassicBody(ctx, sum, W, H, PAD, opts) {
-  var noteExtra = sum.note ? 34 : 0;
-  var sy0 = 244 + noteExtra, sh = 138;
-
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '800 48px -apple-system, sans-serif';
-  ctx.fillText(fitText(ctx, sum.name||'Тренировка', W-PAD*2), PAD, 176);
-  ctx.fillStyle = 'rgba(255,255,255,0.55)';
-  ctx.font = '500 23px -apple-system, sans-serif';
-  ctx.fillText(dateLabel(todayStr()), PAD, 212);
-  if (sum.note) {
-    ctx.fillStyle = 'rgba(255,255,255,0.5)';
-    ctx.font = 'italic 500 21px -apple-system, sans-serif';
-    ctx.fillText(fitText(ctx, '"'+sum.note+'"', W-PAD*2), PAD, 212+30);
+  var accent = sum.loc === 'pool' ? '#78daff' : '#c2fa64';
+  var ink = '#121713', soft = '#c1c6c6';
+  var width = W - 2*PAD;
+  var hero = pickHeroStat(sum);
+  if (sum.vol > 0) hero = [Math.round(sum.vol).toLocaleString('ru-RU'), 'ОБЪЁМ, КГ'];
+  var extra = Math.max(0, H - 110 - classicContentHeight(sum));
+  var rowSpace = Math.min(42, extra * .28 / Math.max(1, (sum.exercises || []).length));
+  var stretch = Math.min(extra - rowSpace * (sum.exercises || []).length, opts.format === 'story' ? 500 : 100);
+  var top = 255 + (sum.note ? 42 : 0) + stretch * .25;
+  var height = 213 + stretch * .65;
+  function text(value, x, y, size, color, limit, align) {
+    ctx.textAlign = align || 'left';
+    ctx.fillStyle = color;
+    ctx.font = '700 '+size+'px -apple-system, sans-serif';
+    ctx.fillText(fitText(ctx, String(value), limit), x, y);
   }
-
-  var gap = 18, sw = (W - PAD*2 - gap*2)/3;
-  var midStat = pickHeroStat(sum);
-  var stats = [
-    [String(Math.round(sum.durMs/60000)), 'МИНУТ', '#ffffff'],
-    midStat,
-    [String(sum.sets), 'ПОДХОДОВ', '#38bdf8']
-  ];
-  var tileBg = opts.bgPhoto ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.045)';
-  stats.forEach(function(s, i){
-    var sx = PAD + i*(sw+gap);
-    ctx.fillStyle = tileBg;
-    crRoundRect(ctx, sx, sy0, sw, sh, 18); ctx.fill();
-    ctx.fillStyle = s[2];
-    ctx.font = '800 44px -apple-system, sans-serif';
-    ctx.fillText(s[0], sx+22, sy0+70);
-    ctx.fillStyle = 'rgba(255,255,255,0.55)';
-    ctx.font = '700 14px -apple-system, sans-serif';
-    ctx.fillText(s[1], sx+22, sy0+102);
+  text(dateLabel(sum.date || todayStr())+'  /  '+(sum.date || todayStr()).slice(0,4), PAD, top-94-(sum.note?42:0), 24, soft, width);
+  text(sum.name || 'Тренировка', PAD, top-28-(sum.note?42:0), 54, '#ffffff', width);
+  if (sum.note) text(sum.note, PAD, top-26, 24, soft, width);
+  ctx.fillStyle = accent;
+  crRoundRect(ctx, PAD, top, width, height, 36); ctx.fill();
+  var middle = top+height/2;
+  var big = fitHeroFontSize(ctx, hero[0], width*.54, 108+Math.round(stretch*.08), 52);
+  text(hero[0], PAD+34, middle+16, big, ink, width*.54);
+  text(hero[1], PAD+38, middle+60, 23, ink, width*.54);
+  var right = PAD + width*.62;
+  ctx.fillStyle = '#10191035';
+  ctx.fillRect(right-34, top+34, 2, height-68);
+  text(Math.round(sum.durMs/60000)+' мин', right, middle-10, 39, ink, 320);
+  text(hero[1]==='ПОДХОДОВ' ? (sum.exercises||[]).length+' упр.' : sum.sets+' подх.', right, middle+46, 36, ink, 320);
+  var y = top + height + 60 + stretch*.08;
+  (sum.exercises || []).forEach(function(e,i){
+    text(pad(i+1), PAD, y, 22, accent, 54);
+    text(e.name, PAD+62, y, 29+Math.floor(rowSpace/8), '#ffffff', width-388);
+    text(e.text, W-PAD, y, 25, soft, 313, 'right');
+    (e.sub || []).forEach(function(line){
+      y += 32;
+      text(line, PAD+62, y, 21, soft, width-62);
+    });
+    ctx.fillStyle = '#ffffff22';
+    ctx.fillRect(PAD, y+23, width, 1);
+    y += 69 + rowSpace;
   });
-
-  var cursorY = sy0 + sh + 50;
-  if (sum.exercises && sum.exercises.length) {
-    ctx.fillStyle = 'rgba(255,255,255,0.4)';
-    ctx.font = '700 18px -apple-system, sans-serif';
-    ctx.fillText('УПРАЖНЕНИЯ', PAD, cursorY);
-    cursorY += 38;
-    sum.exercises.forEach(function(e){
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '600 25px -apple-system, sans-serif';
-      ctx.fillText(fitText(ctx, e.name, W-PAD*2-320), PAD, cursorY);
-      ctx.fillStyle = 'rgba(255,255,255,0.6)';
-      ctx.font = '600 23px -apple-system, sans-serif';
-      ctx.textAlign = 'right';
-      ctx.fillText(e.text, W-PAD, cursorY);
-      ctx.textAlign = 'left';
-      cursorY += 44;
-      (e.sub||[]).forEach(function(line){
-        ctx.fillStyle = 'rgba(255,255,255,0.4)';
-        ctx.font = '500 18px -apple-system, sans-serif';
-        ctx.fillText(fitText(ctx, line, W-PAD*2), PAD, cursorY-8);
-        cursorY += 26;
-      });
-    });
-  }
   if (sum.prs && sum.prs.length) {
-    cursorY += 14;
-    ctx.fillStyle = '#fbbf24';
-    ctx.font = '800 24px -apple-system, sans-serif';
-    ctx.fillText('🔥 НОВЫЕ РЕКОРДЫ', PAD, cursorY);
-    cursorY += 34;
+    text('ЛИЧНЫЕ РЕКОРДЫ', PAD, y, 22, accent, width);
+    y += 52;
     sum.prs.forEach(function(p){
-      ctx.fillStyle = 'rgba(251,191,36,0.13)';
-      crRoundRect(ctx, PAD, cursorY-30, W-PAD*2, 44, 12); ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '600 23px -apple-system, sans-serif';
-      ctx.fillText(fitText(ctx, p.name, W-PAD*2-260), PAD+18, cursorY);
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = '700 24px -apple-system, sans-serif';
-      ctx.textAlign = 'right';
-      ctx.fillText(nf(p.w)+' кг × '+p.r, W-PAD-18, cursorY);
-      ctx.textAlign = 'left';
-      cursorY += 50;
+      text(p.name, PAD, y, 27, '#ffffff', width-310);
+      text(nf(p.w)+' кг × '+p.r, W-PAD, y, 27, accent, 300, 'right');
+      y += 52;
     });
   }
+  ctx.textAlign = 'left';
 }
 
 // ── Bold: one huge centered "poster" number, everything else secondary ──
@@ -2970,7 +3035,7 @@ function drawBoldBody(ctx, sum, W, H, PAD, opts) {
   ctx.fillText(fitText(ctx, sum.name||'Тренировка', W-PAD*2), W/2, 424);
   ctx.fillStyle = 'rgba(255,255,255,0.55)';
   ctx.font = '500 20px -apple-system, sans-serif';
-  ctx.fillText(dateLabel(todayStr()) + (sum.note ? '  ·  "'+sum.note+'"' : ''), W/2, 456);
+  ctx.fillText(dateLabel(sum.date || todayStr()) + (sum.note ? '  ·  "'+sum.note+'"' : ''), W/2, 456);
   ctx.fillStyle = 'rgba(255,255,255,0.7)';
   ctx.font = '700 22px -apple-system, sans-serif';
   ctx.fillText(Math.round(sum.durMs/60000)+' мин   ·   '+sum.sets+' подх.', W/2, 510);
@@ -3039,7 +3104,7 @@ function drawTimelineBody(ctx, sum, W, H, PAD, opts) {
   ctx.fillText(fitText(ctx, sum.name||'Тренировка', W-PAD*2), PAD, 168);
   ctx.fillStyle = 'rgba(255,255,255,0.5)';
   ctx.font = '500 20px -apple-system, sans-serif';
-  ctx.fillText(dateLabel(todayStr()), PAD, 196);
+  ctx.fillText(dateLabel(sum.date || todayStr()), PAD, 196);
   var y = 196;
   if (sum.note) {
     ctx.fillStyle = 'rgba(255,255,255,0.45)';
@@ -3122,7 +3187,7 @@ function drawMosaicBody(ctx, sum, W, H, PAD, opts) {
   ctx.fillText(fitText(ctx, sum.name||'Тренировка', W-PAD*2), PAD, 168);
   ctx.fillStyle = 'rgba(255,255,255,0.5)';
   ctx.font = '500 20px -apple-system, sans-serif';
-  ctx.fillText(dateLabel(todayStr()) + (sum.note ? '  ·  "'+sum.note+'"' : ''), PAD, 196);
+  ctx.fillText(dateLabel(sum.date || todayStr()) + (sum.note ? '  ·  "'+sum.note+'"' : ''), PAD, 196);
 
   var gridY = 230, gridH = 220, gap = 16;
   var heroW = Math.round((W-PAD*2-gap)*0.56);
@@ -3241,7 +3306,7 @@ function drawReceiptBody(ctx, sum, W, H, PAD, opts) {
   y += 34;
   ctx.fillStyle = subC;
   ctx.font = '600 15px ' + mono;
-  ctx.fillText(dateLabel(todayStr()) + '  ·  ' + Math.round(sum.durMs/60000) + ' мин', cx, y);
+  ctx.fillText(dateLabel(sum.date || todayStr()) + '  ·  ' + Math.round(sum.durMs/60000) + ' мин', cx, y);
   y += 26;
   ctx.textAlign = 'left';
   dashLine(y);
@@ -3354,23 +3419,20 @@ function renderShareCard(sum, opts, cb) {
       ctx.fillStyle = overlay; ctx.fillRect(0, 0, W, H);
     }
 
-    // header: wordmark + location badge — identical across every template
-    ctx.fillStyle = '#22c55e';
-    ctx.beginPath(); ctx.arc(PAD+6, 90, 6, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '700 26px -apple-system, sans-serif';
-    ctx.fillText('GYM LOG', PAD+24, 98);
+    ctx.fillStyle = sum.loc==='pool' ? '#78daff' : '#c2fa64';
+    ctx.font = 'italic 900 36px -apple-system, sans-serif';
+    ctx.fillText('// GYM LOG', PAD, 92);
     ctx.textAlign = 'right';
-    ctx.fillStyle = 'rgba(255,255,255,0.7)';
-    ctx.font = '600 22px -apple-system, sans-serif';
-    ctx.fillText(sum.loc==='pool' ? '🌊 БАССЕЙН' : '🏋️ ЗАЛ', W-PAD, 98);
+    ctx.fillStyle = '#eeeeee';
+    ctx.font = '700 23px -apple-system, sans-serif';
+    ctx.fillText(sum.loc==='pool' ? 'БАССЕЙН' : 'ЗАЛ', W-PAD, 90);
     ctx.textAlign = 'left';
 
     impl.draw(ctx, sum, W, H, PAD, opts);
 
     ctx.fillStyle = 'rgba(255,255,255,0.3)';
     ctx.font = '500 19px -apple-system, sans-serif';
-    ctx.fillText('gymlog', PAD, H-40);
+    ctx.fillText('GYM LOG   /   '+(sum.date || todayStr()).split('-').reverse().join('.'), PAD, H-40);
 
     cb(canvas);
   });
@@ -3413,7 +3475,7 @@ function openShareCardSheet(getSumFn) {
       '</div>' +
       '<div style="padding:12px 20px calc(env(safe-area-inset-bottom) + 16px);flex-shrink:0">' +
         '<input type="file" id="card-bg-input" accept="image/*" style="display:none" onchange="onCardBgFileChosen(this)">' +
-        '<button onclick="confirmCreateCard()" style="width:100%;height:52px;border-radius:14px;background:var(--acc);color:var(--acc-txt);font-size:16px;font-weight:800;border:none;font-family:inherit;cursor:pointer">📸 Создать и поделиться</button>' +
+        '<button onclick="confirmCreateCard()" style="width:100%;height:52px;border-radius:14px;background:var(--acc);color:var(--acc-txt);font-size:16px;font-weight:800;border:none;font-family:inherit;cursor:pointer">Создать и поделиться</button>' +
         '<button onclick="closeCardOptionsSheet()" style="width:100%;height:42px;border-radius:12px;background:none;color:var(--mut);font-size:14px;border:1px solid var(--brd2);font-family:inherit;cursor:pointer;margin-top:10px">Отмена</button>' +
       '</div>' +
     '</div>';
@@ -3437,7 +3499,8 @@ function renderCardGallery() {
   var wrap = document.getElementById('card-gallery');
   if (!wrap || !CARD_SUM) return;
   var aspect = CARD_FORMAT === 'story' ? '0.5625' : '1';
-  wrap.innerHTML = CARD_TEMPLATES.map(function(t){
+  var templates = CARD_TEMPLATES.slice().sort(function(a,b){ return Number(b.key===CARD_TEMPLATE)-Number(a.key===CARD_TEMPLATE); });
+  wrap.innerHTML = templates.map(function(t){
     var on = CARD_TEMPLATE === t.key;
     return '<div style="min-width:0">' +
       '<div onclick="selectCardTemplate(\''+t.key+'\')" style="cursor:pointer;border-radius:12px;overflow:hidden;border:2px solid '+(on?'var(--acc)':'var(--brd2)')+'">' +
@@ -3447,15 +3510,20 @@ function renderCardGallery() {
     '</div>';
   }).join('');
   CARD_TEMPLATES.forEach(function(t){
+    var el = document.getElementById('card-tpl-img-'+t.key);
     renderShareCard(CARD_SUM, {template:t.key, format:CARD_FORMAT, bgPhoto:CARD_BG_PHOTO, bgPreset:CARD_BG_PRESET}, function(canvas){
-      var el = document.getElementById('card-tpl-img-'+t.key);
       if (!el) return;
       el.style.background = 'none';
       el.innerHTML = '<img src="'+canvas.toDataURL('image/png')+'" style="width:100%;display:block">';
     });
   });
 }
-function selectCardTemplate(key) { CARD_TEMPLATE = key; renderCardGallery(); }
+function selectCardTemplate(key) {
+  CARD_TEMPLATE = key;
+  renderCardGallery();
+  var gallery = document.getElementById('card-gallery');
+  if (gallery && gallery.scrollIntoView) gallery.scrollIntoView({block:'start'});
+}
 function setCardFormat(fmt) { CARD_FORMAT = fmt; renderCardOptSheetChips(); }
 function setCardBgMode(mode) {
   if (mode === 'photo') { var inp = document.getElementById('card-bg-input'); if (inp) inp.click(); return; }
@@ -5263,6 +5331,9 @@ function confirmRenameCustomEx(oldName) {
 }
 
 // ═══════════════════════ CALENDAR ═══════════════════════
+function hasRecordedSet(w) {
+  return (w.exercises||[]).some(function(ex){ return (ex.sets||[]).some(function(s){ return s.done; }); });
+}
 function renderCal() {
   var now = new Date();
   if (CAL_YEAR === undefined) { CAL_YEAR = now.getFullYear(); CAL_MONTH = now.getMonth(); }
@@ -5270,14 +5341,19 @@ function renderCal() {
   var months = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
   document.getElementById('cal-month-lbl').textContent = months[CAL_MONTH]+' '+CAL_YEAR;
 
-  // Stats
-  var gymCnt = 0, poolCnt = 0;
+  var monthKey = CAL_YEAR+'-'+pad(CAL_MONTH+1);
+  var gymCnt = 0, poolCnt = 0, plans = 0;
   Object.keys(ST.w).forEach(function(ds){
-    var day = ST.w[ds];
-    if (day && day.workouts) day.workouts.forEach(function(w){ if(w.loc==='pool') poolCnt++; else gymCnt++; });
+    if (ds.slice(0,7) !== monthKey) return;
+    getWorkouts(ds).forEach(function(w){
+      if (w.planned) { plans++; return; }
+      if (!hasRecordedSet(w)) return;
+      if (w.loc === 'pool') poolCnt++;
+      else gymCnt++;
+    });
   });
-  var total = gymCnt+poolCnt;
-  document.getElementById('cal-stat').textContent = total+' '+(total===1?'тренировка':total<5?'тренировки':'тренировок')+' · '+gymCnt+' в зале · '+poolCnt+' в бассейне';
+  document.getElementById('cal-stat').innerHTML =
+    '<div><b>'+gymCnt+'</b>Зал</div><div><b>'+poolCnt+'</b>Бассейн</div><div><b>'+plans+'</b>Планы</div>';
 
   var firstDay = new Date(CAL_YEAR, CAL_MONTH, 1);
   var lastDay = new Date(CAL_YEAR, CAL_MONTH+1, 0);
@@ -5310,7 +5386,11 @@ function renderCal() {
     {color:'#f43f5e', label:'Статика'},
     {color:'#71717a', label:'Отдых'}
   ];
-  document.getElementById('cal-legend').innerHTML = LEGEND.map(function(l){
+  var visibleColors = new Set();
+  for (var n=1; n<=lastDay.getDate(); n++) {
+    getDayDots(monthKey+'-'+pad(n)).forEach(function(c){ visibleColors.add(c); });
+  }
+  document.getElementById('cal-legend').innerHTML = LEGEND.filter(function(l){ return visibleColors.has(l.color); }).map(function(l){
     return '<div class="cal-legend-item"><div class="cal-legend-dot" style="background:'+l.color+'"></div>'+l.label+'</div>';
   }).join('');
 
@@ -5326,21 +5406,24 @@ function calCell(num, ds, today, curMonth) {
   if (ds===today) cls += ' today';
   if (ds===SEL_DATE) cls += ' sel';
   if (hasGym||hasPool||isRest) cls += ' has-w';
+  if (hasPool && !hasGym) cls += ' water';
+  if (isRest && !hasGym && !hasPool) cls += ' rest-day';
+  if (day && day.workouts && day.workouts.some(function(w){return w.planned;})) cls += ' planned-day';
   var dots = getDayDots(ds);
-  var dot = '';
-  if (dots.length) {
-    dot = '<div style="display:flex;gap:2px;align-items:center;justify-content:center">' +
-      dots.map(function(c){ return '<div style="width:6px;height:6px;border-radius:50%;background:'+c+'"></div>'; }).join('') +
-      '</div>';
-  }
-  return '<div class="'+cls+'" onclick="calSelect(\''+ds+'\')"><span>'+num+'</span>'+dot+'</div>';
+  var dot = '<span class="day-dots">'+dots.map(function(c){return '<i style="background:'+c+'"></i>';}).join('')+'</span>';
+  return '<button class="'+cls+'" aria-pressed="'+(ds===SEL_DATE)+'" aria-label="'+dateLabel(ds)+'" data-date="'+ds+'" onclick="calSelect(this.dataset.date)">'+num+dot+'</button>';
 }
 function calShift(dir) {
+  SEL_DATE = null;
   CAL_MONTH += dir;
   if (CAL_MONTH>11){CAL_MONTH=0;CAL_YEAR++;} if (CAL_MONTH<0){CAL_MONTH=11;CAL_YEAR--;}
   renderCal();
 }
-function calSelect(ds) { SEL_DATE = ds===SEL_DATE?null:ds; renderCal(); }
+function calSelect(ds) {
+  if (ds.slice(0,7) !== CAL_YEAR+'-'+pad(CAL_MONTH+1)) { jumpToCalDate(ds); return; }
+  SEL_DATE = ds===SEL_DATE ? null : ds;
+  renderCal();
+}
 function jumpToCalDate(ds) {
   var p = ds.split('-');
   CAL_YEAR = +p[0]; CAL_MONTH = +p[1]-1;
@@ -5353,10 +5436,10 @@ function renderCalDetail() {
   if (!SEL_DATE) { el.innerHTML = ''; return; }
   var day = ST.w[SEL_DATE];
   var h = '<div class="cal-detail"><div class="cal-det-title" style="display:flex;align-items:center;justify-content:space-between">' +
-    '<span>📅 '+dateLabel(SEL_DATE)+'</span>' +
+    '<span>'+dateLabel(SEL_DATE)+'</span>' +
     ((day && day.workouts && day.workouts.length > 1) ? '<button onclick="removeAllCalWorkouts(\''+SEL_DATE+'\')" style="background:none;border:none;color:var(--red);font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;padding:3px 7px;border-radius:7px;border:1px solid rgba(244,63,94,0.25)">Удалить все ('+day.workouts.length+')</button>' : '') +
     '</div>';
-  if (!day||(!day.workouts&&day.type!=='rest')) {
+  if (!day||((!day.workouts||!day.workouts.length)&&day.type!=='rest')) {
     h += '<div style="color:var(--sub);font-size:14px;margin-bottom:4px">Нет записей</div>';
   } else if (day.type==='rest') {
     h += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">' +
@@ -5366,15 +5449,16 @@ function renderCalDetail() {
   } else {
     day.workouts.forEach(function(w, wi){
       var canRepeat = (w.exercises||[]).length > 0 && !w.planned;
-      var hasAnyDone = (w.exercises||[]).some(function(ex){ return (ex.sets||[]).some(function(s){ return s.done; }); });
-      var icoStyle = 'background:none;border:none;font-size:15px;cursor:pointer;padding:4px 7px;border-radius:8px;border:1px solid rgba(167,139,250,0.3);white-space:nowrap;flex-shrink:0;line-height:1';
-      h += '<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">' +
-        '<div style="font-size:13px;font-weight:700;color:var(--sub);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(w.loc==='pool'?'🌊':'🏋️')+' '+esc(w.name)+(w.planned?' <span style="color:var(--pur);font-weight:600">· план</span>':'')+'</div>' +
-        (hasAnyDone ? '<button onclick="shareCalWorkoutCard(\''+SEL_DATE+'\','+w.id+')" title="Карточка тренировки" style="'+icoStyle+'">📸</button>' : '') +
-        '<button onclick="editWorkout(\''+SEL_DATE+'\','+w.id+')" title="Редактировать" style="'+icoStyle+'">✏️</button>' +
-        (canRepeat ? '<button onclick="repeatWorkout(\''+SEL_DATE+'\','+w.id+')" title="Повторить на другую дату" style="'+icoStyle+'">🔁</button>' : '') +
-        '<button onclick="removeCalWorkout(\''+SEL_DATE+'\','+wi+')" style="background:none;border:none;color:var(--red);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;padding:4px 8px;border-radius:8px;border:1px solid rgba(244,63,94,0.25);white-space:nowrap;flex-shrink:0">Удалить</button>' +
-        '</div>';
+      var hasAnyDone = hasRecordedSet(w);
+      var args = "('"+SEL_DATE+"',"+w.id+")";
+      var location = w.loc === 'pool' ? 'Бассейн' : 'Зал';
+      h += '<div class="history-name"><small style="color:'+(w.planned?'var(--pur)':w.loc==='pool'?'var(--blu)':'var(--acc)')+'">'+
+        location+(w.planned?' · План':'')+'</small>'+esc(w.name)+'</div>'+
+        '<div class="history-actions">'+
+        (hasAnyDone ? '<button class="share" onclick="shareCalWorkoutCard'+args+'">Карточка</button>' : '')+
+        '<button onclick="editWorkout'+args+'">Изменить</button>'+
+        (canRepeat ? '<button onclick="repeatWorkout'+args+'">Повторить</button>' : '')+
+        '<button class="delete" onclick="removeCalWorkout(\''+SEL_DATE+'\','+wi+')">Удалить</button></div>';
       var wSets = 0, wVol = 0;
       (w.exercises||[]).forEach(function(ex){
         (ex.sets||[]).forEach(function(s){
@@ -5400,12 +5484,12 @@ function renderCalDetail() {
   var isFuture = SEL_DATE > todayStr();
   var isToday  = SEL_DATE === todayStr();
   h += '<div style="display:flex;gap:8px;margin-top:12px">' +
-    '<button class="btn btn-sm" onclick="markRest(\''+SEL_DATE+'\')" style="flex:1">💤 Отдых</button>' +
+    '<button class="btn btn-sm" onclick="markRest(\''+SEL_DATE+'\')" style="flex:1">Отдых</button>' +
     (isFuture
-      ? '<button class="btn btn-sm btn-plan" onclick="createPlan(null,\''+SEL_DATE+'\');goTab(\'workout\')" style="flex:1">📋 Запланировать</button>'
+      ? '<button class="btn btn-sm btn-plan" onclick="createPlan(null,\''+SEL_DATE+'\');goTab(\'workout\')" style="flex:1">Запланировать</button>'
       : isToday
         ? '<button class="btn btn-acc btn-sm" onclick="startOnDate(\''+SEL_DATE+'\')" style="flex:1">▶ Начать</button>'
-        : '<button class="btn btn-sm btn-plan" onclick="logWorkout(\''+SEL_DATE+'\')" style="flex:1">📝 Записать</button>'
+        : '<button class="btn btn-sm btn-plan" onclick="logWorkout(\''+SEL_DATE+'\')" style="flex:1">Записать</button>'
     ) +
     '</div></div>';
   el.innerHTML = h;
@@ -5805,7 +5889,7 @@ function computeProgressData() {
     if (!day || !day.workouts || !day.workouts.length) return;
     day.workouts.forEach(function(w) {
       if (w.planned) return;
-      var hasAnyDone = (w.exercises||[]).some(function(ex){ return (ex.sets||[]).some(function(s){ return s.done; }); });
+      var hasAnyDone = hasRecordedSet(w);
       if (!hasAnyDone) return;
       totalWkts++;
       workoutDays[ds] = true;
@@ -6023,12 +6107,13 @@ function weeklyBarsHtml(weeks) {
     var x = 7 + i*(barW+7);
     var bh = w.kg > 0 ? Math.max(5, Math.round(w.kg/max*barH_max)) : 3;
     var by = topPad + (barH_max - bh);
-    var fill = w.isCur ? '#22c55e' : 'rgba(34,197,94,0.22)';
+    var fill = w.isCur ? '#c2fa64' : '#506640';
     var val = w.kg >= 1000 ? (Math.round(w.kg/100)/10)+'k' : (w.kg||'');
-    var lbl = pWeekLabel(w.start);
+    var showLabel = n <= 8 || i === n-1 || (i % Math.ceil(n/8) === 0 && i < n-2);
+    var lbl = showLabel ? pWeekLabel(w.start) : '';
     return '<rect x="'+x+'" y="'+by+'" width="'+barW+'" height="'+bh+'" rx="5" fill="'+fill+'"/>' +
-      (w.kg > 0 && barW > 20 ? '<text x="'+(x+barW/2)+'" y="'+(by-5)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+(w.isCur?'#22c55e':'rgba(255,255,255,.38)')+'">'+val+'</text>' : '') +
-      '<text x="'+(x+barW/2)+'" y="'+(svgH-5)+'" text-anchor="middle" font-size="9" fill="rgba(255,255,255,.3)" font-weight="600">'+lbl+'</text>';
+      (w.kg > 0 && barW > 20 ? '<text x="'+(x+barW/2)+'" y="'+(by-5)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+(w.isCur?'#c2fa64':'#b9bec5')+'">'+val+'</text>' : '') +
+      '<text x="'+(x+barW/2)+'" y="'+(svgH-5)+'" text-anchor="middle" font-size="9" fill="#989fa7" font-weight="600">'+lbl+'</text>';
   }).join('');
   return '<svg viewBox="0 0 '+svgW+' '+svgH+'" width="100%" style="display:block">'+rects+'</svg>';
 }
@@ -6043,10 +6128,10 @@ function weekdayPatternHtml(counts) {
     var isMax = c > 0 && c === max;
     var bh = c > 0 ? Math.max(5, Math.round(c/max*barH_max)) : 3;
     var by = topPad + (barH_max - bh);
-    var fill = isMax ? '#22c55e' : 'rgba(34,197,94,0.22)';
+    var fill = isMax ? '#c2fa64' : '#506640';
     return '<rect x="'+x+'" y="'+by+'" width="'+barW+'" height="'+bh+'" rx="5" fill="'+fill+'"/>' +
-      (c > 0 ? '<text x="'+(x+barW/2)+'" y="'+(by-5)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+(isMax?'#22c55e':'rgba(255,255,255,.38)')+'">'+c+'</text>' : '') +
-      '<text x="'+(x+barW/2)+'" y="'+(svgH-5)+'" text-anchor="middle" font-size="9" fill="rgba(255,255,255,.3)" font-weight="600">'+labels[i]+'</text>';
+      (c > 0 ? '<text x="'+(x+barW/2)+'" y="'+(by-5)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+(isMax?'#c2fa64':'#b9bec5')+'">'+c+'</text>' : '') +
+      '<text x="'+(x+barW/2)+'" y="'+(svgH-5)+'" text-anchor="middle" font-size="9" fill="#989fa7" font-weight="600">'+labels[i]+'</text>';
   }).join('');
   return '<svg viewBox="0 0 '+svgW+' '+svgH+'" width="100%" style="display:block">'+rects+'</svg>';
 }
@@ -6054,7 +6139,7 @@ function chipsHtml(cls, opts, cur, onclick) {
   return '<div style="display:flex;gap:6px;margin-bottom:10px">' + opts.map(function(o) {
     var on = cur === o[0];
     var arg = (typeof o[0] === 'string') ? "'"+o[0]+"'" : o[0];
-    return '<button class="'+cls+'" onclick="'+onclick+'('+arg+')" style="padding:5px 10px;border-radius:100px;font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;border:1px solid '+(on?'var(--acc)':'var(--brd2)')+';background:'+(on?'rgba(34,197,94,.12)':'none')+';color:'+(on?'var(--acc)':'var(--sub)')+'">'+o[1]+'</button>';
+    return '<button class="'+cls+'" onclick="'+onclick+'('+arg+')" style="padding:5px 10px;border-radius:100px;font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;border:1px solid '+(on?'var(--acc)':'var(--brd2)')+';background:'+(on?'var(--acc-dim)':'none')+';color:'+(on?'var(--acc)':'var(--sub)')+'">'+o[1]+'</button>';
   }).join('') + '</div>';
 }
 function weekDeltaBadge(dailyVol) {
@@ -6064,7 +6149,7 @@ function weekDeltaBadge(dailyVol) {
   for (var d = 0; d < 7; d++) { curKg += dailyVol[dateAdd(curStart,d)]||0; prevKg += dailyVol[dateAdd(prevStart,d)]||0; }
   if (curKg <= 0 && prevKg <= 0) return '';
   var pct = prevKg > 0 ? Math.round((curKg-prevKg)/prevKg*100) : 100;
-  var clr = pct>0?'#22c55e':pct<0?'#f43f5e':'var(--mut)';
+  var clr = pct>0?'#c2fa64':pct<0?'#f43f5e':'var(--mut)';
   return '<span style="font-size:11px;font-weight:700;color:'+clr+'">'+(pct>0?'+':'')+pct+'% к прошлой неделе</span>';
 }
 function progSetWeeks(n) {
@@ -6123,21 +6208,21 @@ function svgLineChart(vals, dsArr, fmt) {
   }).join('');
 
   var dateLbls = n > 1
-    ? '<text x="'+xs[0].toFixed(1)+'" y="'+(H-6)+'" text-anchor="start" font-size="8.5" fill="rgba(255,255,255,.3)">'+dateLabel(dsArr[0])+'</text>' +
-      '<text x="'+xs[n-1].toFixed(1)+'" y="'+(H-6)+'" text-anchor="end" font-size="8.5" fill="rgba(255,255,255,.3)">'+dateLabel(dsArr[n-1])+'</text>'
+    ? '<text x="'+xs[0].toFixed(1)+'" y="'+(H-6)+'" text-anchor="start" font-size="8.5" fill="#989fa7">'+dateLabel(dsArr[0])+'</text>' +
+      '<text x="'+xs[n-1].toFixed(1)+'" y="'+(H-6)+'" text-anchor="end" font-size="8.5" fill="#989fa7">'+dateLabel(dsArr[n-1])+'</text>'
     : '';
 
   var dots = xs.map(function(x,i) {
     var isLast = i===n-1, y = ys[i].toFixed(1);
-    return '<circle cx="'+x.toFixed(1)+'" cy="'+y+'" r="'+(isLast?5:3)+'" fill="#22c55e"'+(isLast?' stroke="rgba(0,0,0,.7)" stroke-width="2"':'')+'/>' +
-      (isLast?'<text x="'+x.toFixed(1)+'" y="'+(+y-9)+'" text-anchor="middle" font-size="10.5" font-weight="800" fill="#22c55e">'+fmt(vals[i])+'</text>':'');
+    return '<circle cx="'+x.toFixed(1)+'" cy="'+y+'" r="'+(isLast?5:3)+'" fill="#c2fa64"'+(isLast?' stroke="rgba(0,0,0,.7)" stroke-width="2"':'')+'/>' +
+      (isLast?'<text x="'+x.toFixed(1)+'" y="'+(+y-9)+'" text-anchor="middle" font-size="10.5" font-weight="800" fill="#c2fa64">'+fmt(vals[i])+'</text>':'');
   }).join('');
 
   return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block;overflow:visible">' +
-    '<defs><linearGradient id="pgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22c55e" stop-opacity=".22"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></linearGradient></defs>' +
+    '<defs><linearGradient id="pgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2fa64" stop-opacity=".22"/><stop offset="1" stop-color="#c2fa64" stop-opacity="0"/></linearGradient></defs>' +
     grid +
     '<path d="'+fillD+'" fill="url(#pgg)"/>' +
-    '<path d="'+pathD+'" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+    '<path d="'+pathD+'" fill="none" stroke="#c2fa64" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
     dots + dateLbls +
     '</svg>';
 }
@@ -6154,9 +6239,8 @@ function progSetSubtab(tab) {
 }
 function progSubtabChipsHtml() {
   var tabs = [['overview','Обзор'],['strength','Сила'],['cardio','Кардио'],['body','Тело']];
-  return '<div style="display:flex;gap:6px;margin-bottom:14px">' + tabs.map(function(t){
-    var on = PROG_SUBTAB===t[0];
-    return '<button onclick="progSetSubtab(\''+t[0]+'\')" style="flex:1;padding:9px 4px;border-radius:11px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;border:1px solid '+(on?'var(--acc)':'var(--brd2)')+';background:'+(on?'rgba(34,197,94,.12)':'none')+';color:'+(on?'var(--acc)':'var(--sub)')+'">'+t[1]+'</button>';
+  return '<div class="progress-tabs">' + tabs.map(function(t){
+    return '<button aria-pressed="'+(PROG_SUBTAB===t[0])+'" data-tab="'+t[0]+'" onclick="progSetSubtab(this.dataset.tab)">'+t[1]+'</button>';
   }).join('') + '</div>';
 }
 function monthRuLabel(offsetMonths) {
@@ -6193,11 +6277,27 @@ function monthComparisonHtml(pd) {
     '<div style="text-align:center;margin-top:8px;font-size:12px;font-weight:700;color:'+clr+'">'+(pct>0?'+':'')+pct+'% к прошлому месяцу</div>' +
     '</div>';
 }
+function recentActivityHtml(pd) {
+  var count = 0, days = '';
+  for (var i = -13; i <= 0; i++) {
+    var ds = dateOffset(i);
+    var active = !!pd.workoutDays[ds];
+    if (active) count++;
+    var label = dateLabel(ds) + (active ? ' · есть тренировка' : ' · нет тренировки');
+    days += '<button class="'+(active?'trained':'')+'" title="'+label+'" aria-label="'+label+
+      '" data-day="'+ds+'" onclick="openWeekDay(this.dataset.day)"></button>';
+  }
+  var unit = count === 1 ? 'день' : count >= 2 && count <= 4 ? 'дня' : 'дней';
+  return '<section class="rhythm"><header><b>Ритм тренировок</b><span>14 дней</span></header>'+
+    '<p><strong>'+count+'</strong>'+unit+' с тренировками</p>'+
+    '<div class="rhythm-days">'+days+'</div><footer><span>'+dateLabel(dateOffset(-13))+'</span><span>Сегодня</span></footer></section>';
+}
+
 function renderProgOverview(pd) {
   var streak = computeStreak(pd.workoutDays);
   var bestStreak = computeBestStreak(pd.workoutDays);
   var streakLbl = (streak===1?'День подряд':streak<5?'Дня подряд':'Дней подряд') + (bestStreak>streak ? ' · рекорд '+bestStreak : '');
-  var h = '<div class="prog-overview">' +
+  var h = recentActivityHtml(pd) + '<div class="all-time">За всё время</div><div class="prog-overview">' +
     statCard(pd.totalWkts, pd.totalWkts===1?'Тренировка':pd.totalWkts<5?'Тренировки':'Тренировок', null, 'var(--acc)') +
     statCard(fmtVol(pd.totalVolAll), 'Общий объём', 'кг', 'var(--ylw)') +
     statCard(pd.totalSets, 'Подходов', null, 'var(--blu)') +
@@ -6205,7 +6305,7 @@ function renderProgOverview(pd) {
   '</div>';
 
   if (pd.durationCount > 0) {
-    h += '<div class="chart-box"><div class="chart-title">Время в зале</div><div style="display:flex;gap:10px">' +
+    h += '<div class="chart-box"><div class="chart-title">Время тренировок</div><div style="display:flex;gap:10px">' +
       statCard(nf(pd.totalDurationMs/3600000), 'Всего часов', null, 'var(--acc)') +
       statCard(Math.round(pd.totalDurationMs/pd.durationCount/60000), 'Средняя тренировка', 'мин', 'var(--blu)') +
     '</div></div>';
@@ -6356,11 +6456,12 @@ function renderProgCardio(pd) {
 function renderProgress() {
   var body = document.getElementById('prog-body');
   var pd = computeProgressData();
-  var h = '';
+  var h = '<div class="sec-title">Прогресс</div>';
   window._progData = pd;
 
   if (!pd.totalWkts) {
-    h += '<div class="empty"><div class="empty-ico">📈</div><div class="empty-msg">Данные появятся после тренировок</div></div>';
+    h += recentActivityHtml(pd);
+    h += '<button class="btn btn-acc btn-full" style="margin-bottom:16px;min-height:44px" onclick="goTab(&quot;workout&quot;)">К тренировке →</button>';
     h += bwSectionHtml();
     h += measurementsSectionHtml();
     h += dataBackupBoxHtml();

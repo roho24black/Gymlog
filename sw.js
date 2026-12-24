@@ -1,4 +1,4 @@
-const CACHE = 'gymlog-v7';
+const CACHE = 'gymlog-v8';
 
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -16,7 +16,7 @@ self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
-        keys.filter(k => k !== CACHE).map(k => caches.delete(k))
+        keys.filter(k => k.startsWith('gymlog-') && k !== CACHE).map(k => caches.delete(k))
       ))
       .then(() => self.clients.claim())
   );
@@ -34,8 +34,11 @@ self.addEventListener('fetch', e => {
     // Network-first: всегда свежий HTML, кэш только как fallback оффлайн
     e.respondWith(
       fetch(e.request)
-        .then(r => {
-          if (r.ok) caches.open(CACHE).then(c => c.put(e.request, r.clone()));
+        .then(async r => {
+          const scope = self.registration.scope;
+          const root = new URL(scope).pathname;
+          const key = url.pathname === root || url.pathname === root + 'index.html' ? scope : e.request;
+          if (r.ok) await caches.open(CACHE).then(c => c.put(key, r.clone())).catch(() => {});
           return r;
         })
         .catch(() => caches.match(e.request).then(c => c || caches.match(self.registration.scope)))
@@ -44,8 +47,8 @@ self.addEventListener('fetch', e => {
     // Иконка, манифест — сначала кэш
     e.respondWith(
       caches.match(e.request).then(r => r ||
-        fetch(e.request).then(res => {
-          if (res.ok) caches.open(CACHE).then(c => c.put(e.request, res.clone()));
+        fetch(e.request).then(async res => {
+          if (res.ok) await caches.open(CACHE).then(c => c.put(e.request, res.clone())).catch(() => {});
           return res;
         }).catch(() => new Response('', {status: 408}))
       )

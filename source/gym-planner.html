@@ -741,6 +741,111 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #card-opts-ov>div>div:nth-child(2){scroll-padding-top:8px}
 #card-gallery>div:first-child img{max-height:55vh}
 #card-gallery>div:first-child [id^="card-tpl-img-"]{max-height:55vh}
+
+/* Template library and frequently used sheets */
+#tpl-body .sec-title{font-size:30px;letter-spacing:-1px;margin:4px 0 15px}
+.template-hero{position:relative;overflow:hidden;isolation:isolate;width:100%;display:flex;align-items:center;gap:12px;padding:22px 18px;background:linear-gradient(115deg,#d6ff88,#aff442);border:none;border-radius:22px;color:var(--acc-txt);font:750 18px -apple-system,sans-serif;letter-spacing:-.5px;cursor:pointer;margin-bottom:20px;text-align:left}
+.template-hero svg{flex:none;background:var(--bg);color:var(--acc);padding:10px;border-radius:50%;width:40px;height:40px}
+.template-hero:after{opacity:.7;content:'';position:absolute;right:-68px;top:-40px;width:158px;height:158px;border-radius:50%;background:repeating-radial-gradient(circle,#17260735 0 2px,transparent 3px 9px);z-index:-1}
+.template-hero span{max-width:65%}
+.tpl-card{border-radius:20px;gap:11px;padding:15px 13px;background:linear-gradient(116deg,#22262a,var(--card));border-color:var(--brd)}
+.tpl-name{font-size:16px;line-height:1.23;overflow-wrap:anywhere;letter-spacing:-.35px}
+.tpl-meta{color:var(--sub);margin-top:5px;font-size:12px}
+.tpl-badge.gym{background:var(--acc-dim)}
+.tpl-tile{border-radius:15px;font-size:17px}
+.tpl-card:has(.tpl-tools){display:grid;grid-template-columns:46px minmax(0,1fr)}
+.tpl-tools{grid-column:2;display:flex;gap:6px;justify-content:flex-end}
+.tpl-tools button,.tpl-copy{background:var(--card2);border:1px solid var(--brd2);border-radius:12px;color:var(--sub);cursor:pointer;min-width:36px;height:36px;display:grid;place-items:center}
+.tpl-tools button[aria-pressed=true]{color:var(--acc);background:var(--acc-dim)}
+.tpl-tools button:last-child{color:#ff8494}
+.tpl-copy{flex-shrink:0}
+.sheet,.modal,#tpl-sheet-overlay>div,#plan-date-overlay>div{background:var(--card);border-radius:26px 26px 0 0!important;border-top:1px solid var(--brd2);box-shadow:0 -16px 70px #0005}
+.sheet,#tpl-sheet-overlay>div,#plan-date-overlay>div{max-height:94vh;max-height:94dvh;overflow-y:auto;overscroll-behavior:contain}
+.sh-overlay,.modal-ov,#tpl-sheet-overlay,#plan-date-overlay{backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#tpl-sheet-overlay .preview-heading{font-size:23px;font-weight:800;letter-spacing:-.7px;line-height:1.15;overflow-wrap:anywhere;margin-bottom:6px}
+.preview-list{margin:16px 0;max-height:36vh;overflow:auto;overscroll-behavior:contain}
+.preview-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--brd);font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.preview-row b{background:var(--acc-dim);color:var(--acc);font-size:12px;border-radius:11px;width:34px;height:34px;display:grid;place-items:center;flex:none}
+#tpl-sheet-overlay button{font-family:inherit;cursor:pointer}
+#tpl-sheet-overlay .preview-start,#tpl-sheet-overlay .preview-plan{width:100%;min-height:50px;border-radius:16px;font-weight:700;font-size:15px;margin-bottom:9px}
+.preview-start{background:var(--acc);color:var(--acc-txt);border:none}
+.preview-plan{background:var(--card2);color:var(--txt);border:1px solid var(--brd2)}
+#db-modal .modal{height:88vh;height:88dvh}
+#db-modal .modal-hd{padding:18px 17px 12px;border:0}
+.modal-title,.sh-title{font-size:22px;font-weight:800;letter-spacing:-.65px;color:var(--txt);text-transform:none}
+.modal-x{height:36px;width:36px;border-radius:50%}
+#db-modal .modal-body{padding:0 16px 12px}
+.db-search{font-size:16px;letter-spacing:-.2px;background:#101214;border-radius:16px;min-height:48px;margin-bottom:12px}
+.db-chips{gap:6px;margin-bottom:10px}
+.db-chip{padding:9px 13px;font-size:13px;border-color:var(--brd2);background:var(--card2);color:var(--sub)}
+.db-chip.on,.sh-mode button.on,.plan-loc-btn.on-gym{background:var(--acc);color:var(--acc-txt);border-color:var(--acc)}
+.db-sec-hd{font-size:17px;text-transform:none;color:var(--txt);letter-spacing:-.35px;padding:13px 0 9px}
+.db-item{background:#24282c;border:1px solid var(--brd);border-radius:16px;gap:9px;min-height:55px;padding:10px 12px}
+.db-item-name{overflow-wrap:anywhere;letter-spacing:-.2px}
+.db-pick{background:var(--acc-dim);color:var(--acc);height:32px;width:32px;display:grid;place-items:center;border-radius:50%;font-size:22px;flex-shrink:0}
+.db-equipment{display:block;color:var(--mut);font-weight:500;font-size:12px;margin-top:3px}
+#db-modal.pool,#tpl-sheet-overlay.pool,#sh-overlay.pool{--acc:#79daff;--acc-txt:#092534;--acc-dim:#79daff18;--acc-brd:#79daff50}
+.sh-mode{border-radius:17px;padding:4px;margin-top:14px}
+.sh-mode button{border-radius:13px;min-height:36px;font-size:14px}
+.sh-val-display{font-size:42px;color:var(--acc);letter-spacing:-1.6px}
+.sh-val-unit{letter-spacing:0}
+.sh-context{font-size:12px;font-weight:550;color:var(--sub);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:3px 20px 0}
+.preset{border-radius:14px;background:#2c3035;min-height:44px}
+.drum-mask{background:linear-gradient(var(--card),transparent 32%,transparent 68%,var(--card))}
+.drum-center{border:1px solid var(--acc-brd);background:var(--acc-dim);border-radius:15px}
+.sh-done{position:sticky;bottom:0;z-index:3;border-radius:17px;box-shadow:0 -6px 12px var(--card)}
+.sh-manual-input{min-width:0;color:var(--acc)}
+.sheet:has(#sh-mode-manual.on) #sh-plates{display:none}
+#sh-plates:empty{display:none}
+#sh-val-display{font-variant-numeric:tabular-nums}
+.rest-inner{background:#20251ff5;gap:9px;padding:10px 11px;border-radius:21px;box-shadow:0 10px 30px #0006}
+.rest-lbl{font-size:12px;font-weight:600}
+.rest-ctrl{margin-left:auto}
+.rest-ctrl button{height:38px;min-width:36px;border-radius:13px;background:#ffffff0b;padding:0 9px;font-size:14px}
+.rest-ctrl button:first-child{color:var(--acc);background:var(--acc-dim)}
+#rest-ring-arc{stroke:var(--acc);transition:stroke-dashoffset .45s ease-out}
+.plan-ed-hd{border-radius:0 0 18px 18px}
+.plan-ex-row{border-radius:18px}
+.plan-ex-hd{min-height:64px}
+.plan-ex-name{white-space:normal;overflow-wrap:anywhere;font-size:15px}
+.plan-ex-summary{font-size:12px;margin-top:4px}
+.plan-loc-btn{border-radius:14px;height:42px}
+.plan-save-btn,#plan-date-overlay button[onclick="planDateConfirm()"]{background:var(--acc)!important;color:var(--acc-txt)!important;border:none}
+@media(max-width:365px){
+  .rest-lbl{display:none}
+  .rest-inner{gap:6px}
+  .rest-ctrl button{padding:0 7px}
+  .tpl-card{gap:8px;padding:12px}
+  .tpl-card .tpl-tile{width:38px;height:38px}
+  .template-hero{padding:17px 14px;font-size:17px}
+}
+@media(max-height:700px){
+  .sheet .sh-handle{margin-top:8px}
+  .sheet .sh-title{font-size:18px;padding-top:7px}
+  .sheet .sh-val-display{font-size:31px;padding:5px 0}
+  .sheet .sh-mode{margin-top:7px}
+  .sheet .drum-wrap,.sheet .drum{height:144px}
+  .sheet .drum{padding-block:48px}
+}
+@keyframes liftIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sheetEnter{from{opacity:.5;transform:translateY(42px)}to{opacity:1;transform:translateY(0)}}
+@keyframes confirmSet{0%{transform:scale(.8)}55%{transform:scale(1.09)}100%{transform:scale(1)}}
+@keyframes plateEnter{from{transform:translate(12%,-48%) rotate(-5deg) scaleX(.8)}to{transform:translateY(-48%) rotate(-24deg) scaleX(.8)}}
+@media(prefers-reduced-motion:no-preference){
+  .page.on{animation:overlayIn .18s ease-out}
+  .session-hero .plate{animation:plateEnter .48s cubic-bezier(.2,.8,.25,1)}
+  .sh-overlay.vis .sheet,.modal-ov.vis .modal,#tpl-sheet-overlay>div,#plan-date-overlay>div,#card-opts-ov>div,#wkt-summary-ov>div,.rest-bar.vis .rest-inner{animation:sheetEnter .24s cubic-bezier(.22,.85,.3,1)}
+  .nb.on svg,.confirmed-set{animation:confirmSet .26s ease-out}
+  .cal-detail,.progress-tabs + *,.preview-row,.exercise-settings:not([hidden]){animation:liftIn .18s ease-out}
+  .nb,.db-item,.tpl-card,.btn,.preset,.sh-done,.preview-start,.template-hero,.rec-btn,.set-cell,.session-hero,.cal-cell,.db-chip,.rest-ctrl button{transition:transform .13s ease-out,background-color .18s,color .18s}
+  :is(.nb,.db-item,.tpl-card,.btn,.preset,.sh-done,.preview-start,.template-hero,.rec-btn,.set-cell,.session-hero,.cal-cell,.db-chip,.rest-ctrl button):active{transform:scale(.978)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+.db-item button{background:none;border:none;color:var(--sub);font:20px -apple-system,sans-serif;cursor:pointer;width:30px;height:36px}
+.db-item button+button{color:#ff8494}
+.tpl-tools button,.tpl-copy{font-size:19px}
 </style>
 </head>
 <body>
@@ -810,11 +915,11 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
       </svg>
     </div>
     <div class="rest-time" id="rest-time">1:30</div>
-    <div class="rest-lbl">Отдых между подходами</div>
+    <div class="rest-lbl">Отдых</div>
     <div class="rest-ctrl">
       <button onclick="restAdd(15)">+15с</button>
-      <button onclick="restToggle()" id="rest-tog">⏸</button>
-      <button onclick="restStop()">✕</button>
+      <button onclick="restToggle()" aria-label="Пауза или продолжение отдыха" id="rest-tog">⏸</button>
+      <button aria-label="Пропустить отдых" onclick="restStop()">✕</button>
     </div>
   </div>
 </div>
@@ -824,9 +929,10 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sh-handle"></div>
     <div class="sh-title" id="sh-title">Вес (кг)</div>
+    <div class="sh-context" id="sh-context"></div>
     <div class="sh-mode" id="sh-mode">
-      <button id="sh-mode-drum" onclick="setInputMode('drum')">🎰 Барабан</button>
-      <button id="sh-mode-manual" onclick="setInputMode('manual')">⌨️ Ввод</button>
+      <button id="sh-mode-drum" onclick="setInputMode('drum')">Прокрутка</button>
+      <button id="sh-mode-manual" onclick="setInputMode('manual')">Клавиатура</button>
     </div>
     <div class="sh-val-display" id="sh-val-display">0 <span class="sh-val-unit" id="sh-val-unit">кг</span></div>
     <div id="sh-plates" style="text-align:center;font-size:12.5px;color:var(--sub);min-height:16px;margin:-4px 0 6px"></div>
@@ -834,7 +940,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
       <button id="sh-failed-btn" onclick="shToggleFailed()" style="border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;border:1px solid var(--brd2);background:var(--card2);color:var(--sub)">☐ Подход не засчитан</button>
     </div>
     <div id="sh-apply-all-wrap" style="display:none;text-align:center;margin:-2px 0 8px">
-      <button onclick="shApplyToRemaining()" style="border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;border:1px solid var(--brd2);background:var(--card2);color:var(--sub)">⤵️ Применить ко всем оставшимся подходам</button>
+      <button onclick="shApplyToRemaining()" style="border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;border:1px solid var(--brd2);background:var(--card2);color:var(--sub)">Применить к оставшимся подходам</button>
     </div>
     <div class="presets" id="sh-presets"></div>
     <div class="drum-wrap" id="sh-drum-wrap">
@@ -864,7 +970,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
       <button class="modal-x" onclick="dbClose()">✕</button>
     </div>
     <div class="modal-body">
-      <input class="db-search" id="db-search" placeholder="Поиск..." oninput="dbRender()" autocomplete="off">
+      <input class="db-search" id="db-search" type="search" placeholder="Найти упражнение" aria-label="Поиск упражнений" oninput="dbRender()" autocomplete="off">
       <div class="db-chips" id="db-chips"></div>
       <div id="db-list"></div>
     </div>
@@ -1266,7 +1372,7 @@ function renderTopbar() {
       r.innerHTML = '<button class="btn btn-sm" onclick="openWeekDay(todayStr())">'+dateLabel(todayStr())+'</button>';
     }
   } else if (CUR_TAB === 'templates') {
-    r.innerHTML = '<button class="btn btn-sm" onclick="newCustomTpl()">+ Шаблон</button>';
+    r.innerHTML = '';
   } else { r.innerHTML = ''; }
 }
 
@@ -2335,6 +2441,7 @@ function showWhatsNewModal(entry) {
   document.body.appendChild(ov);
 }
 function fireConfetti() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var colors = ['#22c55e','#fbbf24','#38bdf8','#f43f5e','#a78bfa'];
   var n = 26;
   for (var i = 0; i < n; i++) {
@@ -4152,6 +4259,21 @@ function toggleEx(ei) {
   renderWorkout();
 }
 
+function animateRecordedSet(ei, si) {
+  var cards = document.querySelectorAll('.live-list .ex-card');
+  var card = cards[ei];
+  if (!card) return;
+  var target = card.querySelector('.ex-body.open') ? card.querySelectorAll('.set-circle')[si] : card.querySelector('.exercise-index');
+  if (target) target.classList.add('confirmed-set');
+  var next = card.querySelector('.ex-body.open .upcoming');
+  var rest = document.getElementById('rest-bar');
+  if (!next || !rest.classList.contains('vis')) return;
+  var row = next.getBoundingClientRect();
+  var limit = rest.offsetTop - 12;
+  if (row.top < window.innerHeight && row.bottom > limit) {
+    document.getElementById('pg-workout').scrollTop += row.bottom - limit;
+  }
+}
 function toggleSetDone(ei, si) {
   if (!ACTIVE_WKT) return;
   var wkt = getWkt(ACTIVE_WKT.date, ACTIVE_WKT.wid);
@@ -4161,6 +4283,7 @@ function toggleSetDone(ei, si) {
   if (s.done && navigator.vibrate) navigator.vibrate(12);
   if (s.done && ex.sets.length && ex.sets.every(function(x){ return x.done; })) OPEN_EX[ei] = false;
   saveST(); updateVolBar(); renderWorkout();
+  if (s.done) animateRecordedSet(ei, si);
 }
 function toggleWarmup(ei, si) {
   var ref = curWktRef(); if (!ref) return;
@@ -4183,6 +4306,7 @@ function recordSet(ei, si) {
   if (navigator.vibrate) navigator.vibrate(12);
   if (ex.sets.length && ex.sets.every(function(x){ return x.done; })) OPEN_EX[ei] = false;
   saveST(); startRest(restSecFor(ex)); updateVolBar(); renderWorkout();
+  animateRecordedSet(ei, si);
   if (isPR) uiPrToast(ex.name, s.w);
 }
 
@@ -4882,6 +5006,8 @@ function openSheet(ei, si, field) {
   var wkt = getWkt(ref.date, ref.wid);
   var s = wkt.exercises[ei].sets[si];
   SH_MODE = {ei:ei, si:si, field:field, name:wkt.exercises[ei].name};
+  document.getElementById('sh-context').textContent = 'Подход '+(si+1)+' · '+SH_MODE.name;
+  document.getElementById('sh-overlay').classList.toggle('pool', wkt.loc === 'pool');
   var presets = [], range = [], step = 1, cur = 0, unit = '';
   if (field === 'w') {
     cur = s.w||0; step = 2.5; unit = 'кг';
@@ -4954,6 +5080,8 @@ function openSheet(ei, si, field) {
   shUpdateDisplay();
   applyInputMode(false);
   document.getElementById('sh-overlay').classList.add('vis');
+  var sheet = document.getElementById('sh-overlay').querySelector('.sheet');
+  if (sheet) sheet.scrollTop = 0;
   setTimeout(function(){
     var idx = range.indexOf(cur);
     if (idx === -1) { var best=0; for(var i=0;i<range.length;i++) if(Math.abs(range[i]-cur)<Math.abs(range[best]-cur)) best=i; idx=best; }
@@ -4979,7 +5107,7 @@ function shUpdateDisplay() {
   var platesEl = document.getElementById('sh-plates');
   if (platesEl) {
     var pb = (SH_MODE && SH_MODE.field === 'w') ? plateBaseFor(SH_MODE.name) : null;
-    platesEl.innerHTML = pb ? platesText(SH_VAL, pb.base, pb.label) : '';
+    platesEl.innerHTML = pb && SH_VAL >= pb.base ? platesText(SH_VAL, pb.base, pb.label) : '';
   }
 }
 var BAR_KG = 20, PLATE_SET = [25,20,15,10,5,2.5,1.25];
@@ -5004,7 +5132,7 @@ function fmtPlate(v) { return (Math.round(v*100)/100).toString().replace('.',','
 function platesText(totalKg, base, label) {
   var b = platesBreakdown(totalKg, base);
   if (!b || !b.plates.length) return label+' '+base+' кг';
-  var txt = '🔵 '+b.plates.map(fmtPlate).join(' + ')+' с каждой стороны';
+  var txt = b.plates.map(fmtPlate).join(' + ')+' кг с каждой стороны';
   if (b.leftover > 0.01) txt += ' <span style="color:var(--red)">(+'+fmtPlate(b.leftover)+' не набрать)</span>';
   return txt;
 }
@@ -5156,9 +5284,14 @@ function openDbModal(cb, presetFilter, title) {
     DB_POOL = !!(w && w.loc === 'pool');
   }
   document.getElementById('db-search').value = '';
+  document.getElementById('db-modal').classList.toggle('pool', DB_POOL);
   document.getElementById('db-modal').classList.add('vis');
+  var body = document.getElementById('db-modal').querySelector('.modal-body');
+  if (body) body.scrollTop = 0;
   renderDbChips(); dbRender();
-  setTimeout(function(){ document.getElementById('db-search').focus(); }, 100);
+  if (window.matchMedia && window.matchMedia('(pointer:fine)').matches) {
+    document.getElementById('db-search').focus();
+  }
 }
 function dbClose(e) {
   if (!e || e.target===document.getElementById('db-modal'))
@@ -5169,7 +5302,7 @@ function dbModeFilters() {
 }
 function renderDbChips() {
   document.getElementById('db-chips').innerHTML = dbModeFilters().map(function(f){
-    return '<button class="db-chip'+(DB_FILTER===f.key?' on':'')+'" onclick="dbFilter(\''+f.key+'\')">'+f.icon+' '+f.label+'</button>';
+    return '<button class="db-chip'+(DB_FILTER===f.key?' on':'')+'" onclick="dbFilter(\''+f.key+'\')">'+f.label+'</button>';
   }).join('');
 }
 function dbFilter(key) { DB_FILTER = DB_FILTER===key?null:key; renderDbChips(); dbRender(); }
@@ -5205,11 +5338,13 @@ function dbRender() {
   function renderEx(ex) {
     if (ex.name.toLowerCase() === q) exactMatch = true;
     var isCustom = ex.icon === '⭐';
-    return '<div class="db-item" onclick="dbPick(\''+ex.name.replace(/'/g,"\\'")+'\')">'+
-      '<div class="db-item-name">'+esc(ex.name)+'</div>'+
-      (isCustom ? '<button onclick="event.stopPropagation();renameCustomExPrompt(\''+ex.name.replace(/'/g,"\\'")+'\')" style="background:none;border:none;color:var(--sub);font-size:14px;cursor:pointer;padding:4px;flex-shrink:0">✏️</button>' : '') +
-      (isCustom ? '<button onclick="event.stopPropagation();delCustomEx(\''+ex.name.replace(/'/g,"\\'")+'\')" style="background:none;border:none;color:var(--red);font-size:14px;cursor:pointer;padding:4px;flex-shrink:0">✕</button>' : '') +
-      '<span style="font-size:16px">'+ex.icon+'</span></div>';
+    var section = DB_SECTIONS.find(function(item){ return item.icon === ex.icon; });
+    var equipment = section ? section.label : 'Своё упражнение';
+    return '<div class="db-item" data-name="'+esc(ex.name).replace(/"/g,'&quot;')+'" onclick="dbPick(this.dataset.name)">'+
+      '<div class="db-item-name">'+esc(ex.name)+'<span class="db-equipment">'+equipment+'</span></div>'+
+      (isCustom ? '<button aria-label="Переименовать" onclick="event.stopPropagation();renameCustomExPrompt(this.parentNode.dataset.name)">✎</button>'+
+        '<button aria-label="Удалить" onclick="event.stopPropagation();delCustomEx(this.parentNode.dataset.name)">×</button>' : '')+
+      '<span class="db-pick" aria-hidden="true">+</span></div>';
   }
 
   if (DB_FILTER) {
@@ -5221,22 +5356,22 @@ function dbRender() {
     if (!q && ST.recentEx && ST.recentEx.length) {
       var recent = ST.recentEx.filter(function(n){ return validNames[n]; }).slice(0,6);
       if (recent.length) {
-        html += '<div class="db-sec-hd">🕐 Недавние</div>';
+        html += '<div class="db-sec-hd">Недавние</div>';
         html += recent.map(function(n){ return renderEx({name:n, icon:validNames[n]}); }).join('');
       }
     }
     dbModeFilters().forEach(function(f){
       var exs = dbExsForGroup(f.key).filter(function(e){ return !q||e.name.toLowerCase().indexOf(q)!==-1; });
       if (!exs.length) return;
-      html += '<div class="db-sec-hd">'+f.icon+' '+f.label+'</div>';
+      html += '<div class="db-sec-hd">'+f.label+'</div>';
       html += exs.map(renderEx).join('');
     });
     if (!html) html = '<div class="empty" style="padding:20px">Ничего не найдено</div>';
   }
   if (qRaw && !exactMatch) {
-    html += '<div class="db-item" style="opacity:.85" onclick="showAddCustomEx(\''+qRaw.replace(/'/g,"\\'")+'\')">'+
-      '<div class="db-item-name">+ Добавить «'+esc(qRaw)+'» как новое</div>'+
-      '<span style="font-size:16px">➕</span></div>';
+    html += '<div class="db-item" data-name="'+esc(qRaw).replace(/"/g,'&quot;')+'" onclick="showAddCustomEx(this.dataset.name)">'+
+      '<div class="db-item-name">Добавить «'+esc(qRaw)+'» как новое</div>'+
+      '<span class="db-pick">+</span></div>';
   }
   list.innerHTML = html;
 }
@@ -5554,10 +5689,10 @@ function tplColor(name) {
 
 function renderTemplates() {
   var body = document.getElementById('tpl-body');
-  var h = '<div class="sec-badge">Программы</div><div class="sec-title" style="margin-bottom:16px">Шаблоны</div>';
-  h += '<button class="btn btn-acc btn-full" style="height:48px;border-radius:14px;font-size:15px;margin-bottom:16px" onclick="newCustomTpl()">' +
+  var h = '<div class="sec-title">Шаблоны</div>';
+  h += '<button class="template-hero" onclick="newCustomTpl()">' +
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>' +
-    'Создать свой шаблон</button>';
+    '<span>Создать свой шаблон</span></button>';
 
   function tplExPreview(exs) {
     var names = (exs||[]).slice(0,3).map(function(e){ return typeof e==='string'?e:e.name; });
@@ -5580,15 +5715,15 @@ function renderTemplates() {
         '<div class="tpl-tile" style="background:'+color+'">'+letterOf(tpl.name)+'</div>' +
         '<div style="flex:1;min-width:0" onclick="useTpl(null,'+ti+')">' +
           '<div class="tpl-name">'+esc(tpl.name)+'</div>' +
-          '<div class="tpl-meta">'+(tpl.exs||[]).length+' упражнений</div>' +
+          '<div class="tpl-meta">'+(tpl.exs||[]).length+' упр.</div>' +
           tplExPreview(tpl.exs) +
-          '<span class="tpl-badge '+(tpl.loc||'gym')+'">'+((tpl.loc||'gym')==='pool'?'🌊 Бассейн':'🏋️ Зал')+'</span>' +
+          '<span class="tpl-badge '+(tpl.loc||'gym')+'">'+((tpl.loc||'gym')==='pool'?'Бассейн':'Зал')+'</span>' +
         '</div>' +
-        '<div style="display:flex;gap:6px">' +
-          '<button onclick="togglePinTpl('+ti+')" title="'+(tpl.pinned?'Открепить':'Закрепить сверху')+'" style="background:none;border:none;font-size:16px;cursor:pointer;padding:4px;opacity:'+(tpl.pinned?'1':'.35')+'">📌</button>' +
-          '<button onclick="dupTpl('+ti+')" title="Дублировать" style="background:none;border:none;color:var(--sub);font-size:16px;cursor:pointer;padding:4px">⧉</button>' +
-          '<button onclick="editTpl('+ti+')" style="background:none;border:none;color:var(--sub);font-size:18px;cursor:pointer;padding:4px">✏️</button>' +
-          '<button onclick="delTpl('+ti+')" style="background:none;border:none;color:var(--red);font-size:18px;cursor:pointer;padding:4px">✕</button>' +
+        '<div class="tpl-tools">' +
+          '<button aria-pressed="'+!!tpl.pinned+'" onclick="togglePinTpl('+ti+')" title="'+(tpl.pinned?'Открепить':'Закрепить сверху')+'"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 3h10l-1 8 3 4H5l3-4zM12 15v7"/></svg></button>' +
+          '<button onclick="dupTpl('+ti+')" title="Дублировать">⧉</button>' +
+          '<button onclick="editTpl('+ti+')" title="Редактировать">✎</button>' +
+          '<button onclick="delTpl('+ti+')" title="Удалить">×</button>' +
         '</div></div>';
     });
     h += '<div style="height:16px"></div>';
@@ -5603,14 +5738,14 @@ function renderTemplates() {
       '<div class="tpl-tile" style="background:'+color+'">'+letterOf(tpl.name)+'</div>' +
       '<div style="flex:1;min-width:0">' +
         '<div class="tpl-name">'+esc(tpl.name)+'</div>' +
-        '<div class="tpl-meta">'+tpl.exs.length+' упражнений</div>' +
+        '<div class="tpl-meta">'+tpl.exs.length+' упр.</div>' +
         tplExPreview(tpl.exs) +
         '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px">' +
-          '<span class="tpl-badge '+tpl.loc+'">'+((tpl.loc||'gym')==='pool'?'🌊 Бассейн':'🏋️ Зал')+'</span>' +
-          (recScore > 0 ? '<span class="tpl-badge" style="background:rgba(34,197,94,0.12);color:var(--acc)">⚡ Сегодня</span>' : '') +
+          '<span class="tpl-badge '+tpl.loc+'">'+((tpl.loc||'gym')==='pool'?'Бассейн':'Зал')+'</span>' +
+          (recScore > 0 ? '<span class="tpl-badge" style="background:var(--acc-dim);color:var(--acc)">Сегодня</span>' : '') +
         '</div>' +
       '</div>' +
-      '<button onclick="event.stopPropagation();dupBuiltIn(\''+tpl.id+'\')" title="Дублировать в «Мои шаблоны»" style="background:none;border:none;color:var(--sub);font-size:16px;cursor:pointer;padding:4px;flex-shrink:0">⧉</button>' +
+      '<button onclick="event.stopPropagation();dupBuiltIn(\''+tpl.id+'\')" class="tpl-copy" title="Дублировать в «Мои шаблоны»">⧉</button>' +
       '<svg width="8" height="14" viewBox="0 0 8 14" fill="none"><path d="M1 1l6 6-6 6" stroke="var(--dim)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
       '</div>';
   });
@@ -5635,21 +5770,19 @@ function useTpl(builtinId, customIdx) {
 function showTplSheet(tpl) {
   var overlay = document.createElement('div');
   overlay.id = 'tpl-sheet-overlay';
+  if (tpl.loc === 'pool') overlay.classList.add('pool');
   overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:9000;display:flex;align-items:flex-end;justify-content:center';
   overlay.innerHTML =
     '<div style="background:var(--card);border-radius:20px 20px 0 0;padding:20px 20px calc(env(safe-area-inset-bottom) + 20px);width:100%;max-width:480px;box-sizing:border-box">' +
       '<div style="width:36px;height:4px;background:var(--brd2);border-radius:2px;margin:0 auto 18px"></div>' +
-      '<div style="font-size:16px;font-weight:800;color:var(--txt);margin-bottom:4px">'+esc(tpl.name)+'</div>' +
-      '<div style="font-size:12px;color:var(--mut);margin-bottom:12px">'+tpl.exs.length+' упражнений · '+((tpl.loc||'gym')==='pool'?'Бассейн':'Зал')+'</div>' +
-      '<div style="max-height:240px;overflow-y:auto;margin-bottom:16px;-webkit-overflow-scrolling:touch">' +
-        (tpl.exs||[]).map(function(e){ var n = typeof e==='string'?e:e.name;
-          return '<div style="display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--brd2)">' +
-            '<span style="font-size:15px;width:18px;text-align:center">'+(isSwim(n)?'🌊':isCardio(n)?'🏃':isStatic(n)?'⏱️':'🏋️')+'</span>' +
-            '<span style="font-size:13px;font-weight:600;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(n)+'</span>' +
-          '</div>'; }).join('') +
-      '</div>' +
-      '<button onclick="closeTplSheet();startWorkout(window.__pendingTpl)" style="width:100%;height:52px;border-radius:14px;background:var(--pur);color:#fff;font-size:16px;font-weight:700;border:none;margin-bottom:10px">▶ Начать тренировку</button>' +
-      '<button onclick="closeTplSheet();showPlanDateSheet(window.__pendingTpl)" style="width:100%;height:48px;border-radius:14px;background:rgba(167,139,250,0.1);color:var(--pur);font-size:15px;font-weight:700;border:1px solid rgba(167,139,250,0.3);margin-bottom:10px">📋 Добавить в план</button>' +
+      '<div class="preview-heading">'+esc(tpl.name)+'</div>' +
+      '<div style="font-size:13px;color:var(--sub)">'+(tpl.loc==='pool'?'Бассейн':'Зал')+' · '+tpl.exs.length+' упр.</div>' +
+      '<div class="preview-list">'+(tpl.exs||[]).map(function(e,i){
+        var name = typeof e==='string' ? e : e.name;
+        return '<div class="preview-row"><b>'+pad(i+1)+'</b><span>'+esc(name)+'</span></div>';
+      }).join('')+'</div>'+
+      '<button class="preview-start" onclick="closeTplSheet();startWorkout(window.__pendingTpl)">Начать тренировку</button>'+
+      '<button class="preview-plan" onclick="closeTplSheet();showPlanDateSheet(window.__pendingTpl)">Добавить в план</button>'+
       '<button onclick="closeTplSheet()" style="width:100%;height:40px;border-radius:12px;background:none;color:var(--mut);font-size:14px;border:1px solid var(--brd2)">Отмена</button>' +
     '</div>';
   window.__pendingTpl = tpl;

@@ -963,7 +963,7 @@ body button.tech-open{margin-left:auto;display:grid;place-items:center;flex:none
 .tech-nav button[aria-pressed=false]{background:transparent;color:#aab1bd}
 .tech-frame canvas{grid-area:1/1;width:100%;height:auto;max-height:34dvh;object-fit:contain;background:radial-gradient(ellipse at center,#252f38,#101419)}
 .tech-frame canvas:not([hidden])~img{display:none}
-.tech-caption:not(:empty){position:absolute;left:10px;bottom:10px;background:#13171de8;color:#c2fa64;padding:5px 12px;border-radius:12px;font-weight:bold}
+.tech-caption:not(:empty){position:absolute;left:5px;top:5px;font-size:10px;background:#13171de8;color:#c2fa64;padding:5px 12px;border-radius:12px;font-weight:bold}
 .tech-tools,.show-photos .tech-photos:not(:empty){display:flex;align-items:center;gap:8px;margin:10px 0 16px}
 .tech-photos,.show-photos .tech-tools{display:none}
 .tech-tools input{flex:1;min-width:0;height:40px;accent-color:#c2fa64;cursor:pointer}
@@ -1296,172 +1296,409 @@ function techInfoButton(name){
 }
 // Angles are in screen degrees. Keep segment lengths fixed through the cycle.
 function techniquePose(ctx,i,t){
-  const a=t*Math.PI*2, u=(1-Math.cos(a))/2, sin=Math.sin, cos=Math.cos;
-  const accent='#c2fa64', pale='#e6edfa', far='#778499', steel='#536071', blue='#86cbff';
-  const step=([x,y],angle,len)=>[x+len*cos(angle*Math.PI/180),y+len*sin(angle*Math.PI/180)];
-  function line(p,q,w,c){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(...q);ctx.stroke()}
-  function dot(p,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(...p,r,0,7);ctx.fill()}
-  function limb(p,q,r,c,w){
-    line(p,q,w,c);line(q,r,w*.79,c);dot(q,w*.35,'#253040');dot(q,2,c)
+  const tau=Math.PI*2,a=t*tau,u=(1-Math.cos(a))/2,{sin,cos,hypot,atan2}=Math;
+  const has=(...ids)=>ids.includes(i),swim=i>=67&&i<=78;
+  const lime='#c2fa64',metal='#70869a',black='#111921',edge='#394d60',chrome='#cee0ef',skin='#df996c';
+  const add=([x,y],dx,dy)=>[x+dx,y+dy];
+  const step=(p,d,l)=>add(p,l*cos(d*tau/360),l*sin(d*tau/360));
+  const mix=(p,q,k)=>p.map((x,j)=>x+(q[j]-x)*k);
+  // Solve the elbow or knee from the two contact points and segment lengths.
+  function joint(p,q,side=1,l=32,r=l){
+    const x=q[0]-p[0],y=q[1]-p[1],d=hypot(x,y)||.001;
+    const k=(l*l-r*r+d*d)/(2*d),b=side*Math.sqrt(Math.max(0,l*l-k*k));
+    return add(p,(x*k-y*b)/d,(y*k+x*b)/d)
   }
-  function weight(p){dot(p,10,steel);dot(p,7,'#171c22');dot(p,3,accent)}
-  function torso(h,s){
-    line(h,s,21,pale);line(step(h,0,0),s,3,'#b1bdd0');
-    let head=[s[0]+(s[0]-h[0])*.42,s[1]+(s[1]-h[1])*.42];
-    dot(head,11,pale)
+  function line(p,q,w,c){ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(...q);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()}
+  function oval(p,x,y,c){ctx.beginPath();ctx.ellipse(...p,x,y,0,0,tau);ctx.fillStyle=c;ctx.fill()}
+  const dot=(p,r,c)=>oval(p,r,r,c);
+  function local(p,angle,paint){ctx.save();ctx.translate(...p);ctx.rotate(angle);paint();ctx.restore()}
+  function shade(w,...colors){
+    const g=ctx.createLinearGradient(-w,0,w,0);
+    colors.forEach((v,j)=>g.addColorStop(j/(colors.length-1),v));return g
+  }
+  function shape(path,color){ctx.fillStyle=color;ctx.fill(new Path2D(path))}
+  function rail(p,q,w=7){
+    line(p,q,w+2,black);line(p,q,w,metal);line(add(p,-1,-1),add(q,-1,-1),w*.46,edge)
+  }
+  function pad(p,q,w=10){
+    line(p,q,w+2,black);line(p,q,w,'#436076');line(add(p,0,-1),add(q,0,-1),w*.65,'#203549')
+  }
+  function hub(p,r=6){dot(p,r+1,black);dot(p,r,metal);dot(p,r*.72,edge);dot(p,2,chrome)}
+  function plate(p,r=17){
+    dot(add(p,-3,1),r+1,black);dot(p,r,chrome);dot(p,r-1,'#243444');dot(p,r-3,black);
+    dot(p,r*.62,'#344757');dot(p,r*.52,black);dot(p,4,lime);dot(p,2,edge)
+  }
+  function barbell(p,r){
+    const end=add(p,-21,-3);
+    line(p,end,6,black);line(p,end,3,chrome);
+    local(end,0,()=>{ctx.scale(.72,1);plate([0,0],r)});
+    dot(p,3,skin)
+  }
+  function dumbbell(p,d=0){
+    local(p,d,()=>{
+      line([-11,0],[11,0],4,chrome);
+      for(const x of [-9,9]){line([x,-6],[x,6],8,black);line([x,-6],[x,6],6,metal);line([x,-5],[x,5],4,edge);dot([x,0],1.6,lime)}
+    })
+  }
+  function tower(x,y=24){
+    rail([x-17,211],[x+17,211]);rail([x-8,207],[x-8,y],4);rail([x+8,207],[x+8,y],4);
+    rail([x-8,y],[x+8,y]);hub([x,y]);hub([x,199]);
+    for(let n=0;n<12;n++){
+      const v=199-n*5-(n>5?u*29:0);
+      line([x-10,v],[x+10,v],4,n===6?lime:'#4e657a')
+    }
+  }
+  function cable(p,q){
+    line(p,q,2,chrome);hub(p);line(add(q,0,-6),add(q,0,6),4,black);dot(q,3,lime)
+  }
+  function bench(x,y,w){
+    for(let v of [x+6,x+w-6])rail([v,y],[v,211]);
+    pad([x,y],[x+w,y],11)
+  }
+  function segment(p,q,w,end,dim,cloth=false){
+    const h=hypot(q[0]-p[0],q[1]-p[1]);
+    local(p,atan2(q[1]-p[1],q[0]-p[0])-Math.PI/2,()=>{
+      const c=cloth?shade(w,'#152130','#415772','#182b40'):dim?'#99644d':shade(w,'#994f39','#e4a074','#ffcca0','#be7353');
+      ctx.beginPath();ctx.moveTo(-w,0);ctx.quadraticCurveTo(-w*1.14,h*.36,-end,h);ctx.arc(0,h,end,Math.PI,0,true);
+      ctx.quadraticCurveTo(w*1.32,h*.35,w,0);ctx.arc(0,0,w,0,Math.PI,true);ctx.fillStyle=c;ctx.fill()
+    })
+  }
+  function limb(p,q,r,leg=false,dim=false,angle=0){
+    if(leg){
+      segment(p,q,9,5.6,dim);segment(q,r,5.6,3.7,dim);segment(p,mix(p,q,.54),10,8,dim,true);
+      line(mix(p,q,.1),mix(p,q,.46),1.6,dim?metal:lime);
+      if(!swim)local(r,angle,()=>{
+        shape('M-5 -3 L3 -3 Q6 2 15 3 Q19 4 17 8 L-5 8Z',dim?metal:'#edf4fa');
+        line([-4,7],[16,7],2.2,dim?edge:lime);line([1,0],[6,3],2,edge)
+      })
+    }else{
+      segment(p,q,6.8,4.4,dim);segment(q,r,4.8,3,dim);
+      line(mix(q,r,.78),mix(q,r,.86),7,black);dot(r,4.6,dim?'#a46850':skin)
+    }
+  }
+  function torso(h,s,front=false,flip=false){
+    local(h,atan2(s[1]-h[1],s[0]-h[0])+Math.PI/2,()=>{
+      if(flip)ctx.scale(-1,1);
+      const w=front?1.38:1;
+      ctx.scale(w,1);
+      oval([0,0],12,10,'#23354a');
+      line([0,-49],[1,-63],10,'#ac654e');
+      shape('M-11 -3 Q-8 -15 -14 -37 Q-16 -57 -6 -56 L6 -56 Q17 -49 14 -35 Q9 -18 11 -3 Q0 0 -11 -3',shade(15,'#527940','#a8e44e','#dcff89','#8aba36'));
+      shape('M-10 -43 Q-6 -19 6 -17 L-7 -21 L-4 -6 L-10 -6Z','#709e3b');
+      line([-9,-3],[10,-3],3,'#18273a');ctx.scale(1/w,1);
+      local([1,-70],swim?0:.05,()=>{
+        oval([0,0],10,12,shade(10,'#9b5539','#f5b88a','#dda076'));
+        if(!front)shape('M7 -4 L12 2 L9 3 L8 9 Q6 12 0 10Z','#efb184');
+        shape(front?'M-10 1 Q-14 -14 0 -13 Q13 -14 10 1 L7 -6 L-7 -6 Z':'M-9 5 Q-16 -11 -4 -13 Q7 -16 11 -7 L4 -5 L1 0 L-3 5 Z',swim?'#42bed4':'#24232a');
+        if(!front)dot([-1,1],2.6,skin);
+        if(swim)line([-7,-1],[7,-1],4,black);
+        else{dot([front?4:7,-1],1.1,black);if(front)dot([-4,-1],1.1,black)}
+      })
+    })
   }
   ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,320,230);ctx.lineCap='round';
-  for(let x=10;x<320;x+=20)for(let y=10;y<230;y+=20)dot([x,y],.8,'#354048');
-  if(i>=67&&i<=78){
-    // Top view. Recovery and pull follow separate arcs.
-    let style=i===72?[70,71,69,68][Math.min(3,Math.floor(t*4))]:i;
-    let v=i===72?a*4:a;
-    for(let y of [26,204])for(let x=-30;x<350;x+=32)line([x-32*t,y],[x+17-32*t,y],4,'#314758');
-    for(let side of [-1,1]){
-      let p=v+(side===1?Math.PI:0), frog=style===69, fly=style===70;
-      let bend=frog?Math.pow(sin(v/2),4):0;
-      let hip=[137,115+side*7],k=step(hip,180-side*(34*bend+3),46);
-      let foot=step(k,180-side*(5+35*sin(v)*bend),43);
-      limb(hip,k,foot,blue,14);
-      line(foot,step(foot,180-side*(bend*58+(style===76||frog?0:12*sin(fly?v*2:p))),16),8,pale);
-      let s=[192,115+side*14],sweep=(1-cos(fly?v:p))/2;
+  for(let x=10;x<320;x+=20)for(let y=10;y<230;y+=20)dot([x,y],.75,'#34424e');
+  if(swim){
+    const style=i===72?[70,71,69,68][Math.min(3,Math.floor(t*4))]:i;
+    const v=i===72?a*4:a;
+    for(const y of [26,204])for(let x=-30;x<350;x+=32)line([x-32*t,y],[x+17-32*t,y],5,'#345e79');
+    torso([137,115],[189,115],true);
+    for(const side of [-1,1]){
+      const p=v+(side===1?Math.PI:0),frog=style===69,fly=style===70;
+      const bend=frog?Math.pow(sin(v/2),4):0;
+      const hip=[137,115+side*7],k=step(hip,180-side*(34*bend+3),46);
+      const foot=step(k,180-side*(5+35*sin(v)*bend),43);
+      limb(hip,k,foot,true);line(foot,step(foot,180-side*(bend*58+(style===76||frog?0:12*sin(fly?v*2:p))),16),7,skin);
+      const s=[189,115+side*15],sweep=(1-cos(fly?v:p))/2;
       let angle=side*158*sweep,fore=angle-side*(sin(fly?v:p)>0?65:12)*sin(sweep*Math.PI);
       if(frog){angle=side*(8+115*(1-cos(v))/2);fore=-side*(12+54*bend)}
-      if([74,75,77].includes(style)) {angle=-side*9;fore=angle}
-      let e=step(s,angle,35),hand=step(e,fore,37);
-      limb(s,e,hand,accent,11);
-      dot(hand,5,pale)
+      if([74,75,77].includes(style))angle=fore=-side*9;
+      const e=step(s,angle,35);limb(s,e,step(e,fore,37))
     }
-    torso([137,115],[192,115]);line([192,102],[192,128],16,pale);
-    if(style===74||style===77){
-      let x=50+220*t;
-      line([40,186],[280,186],2,steel);dot([x,186],5,blue)
-    }
-    if(style===75)line([270,97],[270,133],19,blue);
-    if(style===76)dot([110,115],8,accent);
+    if(style===75)line([272,101],[272,129],25,'#58d4ed');
+    if(style===76)oval([112,115],13,6,'#58d4ed');
     return
   }
-  if(i===92||i===93){
-    let h=[135,i===92?194:130],s=[187,h[1]],dir=i===92?-1:1;
-    line([35,206],[285,206],2,steel);
-    limb(h,step(h,dir*90,41),step(step(h,dir*90,41),180,44),far,14);
-    limb(s,step(s,dir*90,34),step(s,dir*90,68),far,11);
-    torso(h,s);
-    let k=step(h,dir*(90+79*u),41),e=step(s,dir*90*(1-u),34);
-    limb(h,k,step(k,180,44),accent,14);
-    limb(s,e,step(s,dir*90*(1-u),68),blue,11);return
+  ctx.translate(16,23);ctx.scale(.90,.90);
+  oval([160,214],124,6,'#0a1119');line([22,214],[298,214],2,edge);
+  if(has(92,93)){
+    const h=[135,i===92?199:140],s=[187,h[1]],dir=i===92?-1:1;
+    limb(h,step(h,dir*90,41),step(step(h,dir*90,41),180,44),true,true);
+    limb(s,step(s,dir*90,34),step(s,dir*90,68),false,true);
+    torso(h,s,false,i===92);
+    const k=step(h,dir*(90+79*u),41),e=step(s,dir*90*(1-u),34);
+    limb(h,k,step(k,180,44),true);limb(s,e,step(s,dir*90*(1-u),68));return
   }
-  let has=(...ids)=>ids.includes(i), squat=has(5,6,34,35), hinge=has(36,37,65);
-  let lower=i<=12||squat||hinge||i===18;
-  let seated=has(2,8,9,11,14,15,16,17,20,23,33,46,61,62,63,66);
-  let hanging=has(13,43,53), bench=has(22,38,39,40,55,57);
-  if(has(32,45,54,56,65)){
-    ctx.translate(24,33);ctx.scale(.85,.85)
+  if(i>=79){
+    // Isometric positions stay fixed while the breathing guide runs.
+    if(has(79,80,81,82,83,84,99)){
+      const side=has(81,82),low=i===99,forearm=side||i===79;
+      if(i===82){ctx.translate(320,0);ctx.scale(-1,1)}
+      const tilt=low?-4:side?-19:forearm?-12:-25,foot=[82,205],k=step(foot,tilt,45),hip=step(k,tilt,46),shoulder=step(hip,tilt,52);
+      const hand=[shoulder[0]+(forearm?33:0),209];
+      if(side){
+        const top=add(shoulder,-4,-15),bottom=add(shoulder,4,15);
+        limb(bottom,[bottom[0],208],[bottom[0]+30,208]);
+        torso(hip,shoulder,true);
+        limb(top,add(top,0,-31),add(top,0,-63));
+      }else{
+        limb(shoulder,forearm?[shoulder[0],208]:joint(shoulder,hand),hand,false,true);
+        torso(hip,shoulder);
+        if(i===83)limb(shoulder,step(shoulder,tilt,32),step(shoulder,tilt,64));
+        else limb(shoulder,forearm?[shoulder[0],208]:joint(shoulder,hand),hand)
+      }
+      limb(hip,k,foot,true,false,1.22);
+      if(i===84)limb(hip,step(hip,186,45),step(hip,186,91),true,false,1.6);
+      return
+    }
+    if(has(85,86,87,88,100)){
+      const wall=i===85,lunge=i===86,standing=has(88,100);
+      const foot=[standing?160:185,205],k=step(foot,standing||wall?-90:-72,46);
+      const hip=step(k,standing?-90:wall?180:lunge?199:174,45),shoulder=step(hip,i===87?-55:-90,52);
+      if(wall)rail([122,30],[122,211],9);
+      if(lunge)limb(hip,[122,198],[76,204],true,true,1.25);
+      if(i===100)limb(add(hip,-7,0),[137,159],[137,205],true,true);
+      if(i===88)oval(add(hip,10,-22),20-6*u,10,'#7dbb4544');
+      torso(hip,shoulder,i===100);
+      limb(hip,k,foot,true);
+      if(i===100)for(const sign of [-1,1]){
+        const p=add(shoulder,sign*23,62);
+        limb(add(shoulder,sign*15,0),add(shoulder,sign*22,31),p);dumbbell(p)
+      }else limb(shoulder,add(shoulder,13,28),add(shoulder,i===88?10:43,i===88?42:16));
+      return
+    }
+    if(has(89,90,91,95,101)){
+      const bridge=i===101,prone=has(90,91);
+      const hip=bridge?[150,170]:[143,199],shoulder=bridge?[105,198]:step(hip,i===95?0:-20,52);
+      const knee=bridge?[188,156]:step(hip,i===95?219:195,45);
+      limb(hip,knee,bridge?[199,205]:step(knee,i===95?219:195,46),true,false,bridge?0:1.55);
+      torso(hip,shoulder,false,!prone);
+      const angle=bridge?-7:i===90?167:i===95?180:-22;
+      limb(shoulder,step(shoulder,angle,32),step(shoulder,angle,64));
+      return
+    }
+    if(has(94,96,97,98)){
+      if(i===96){ctx.translate(14,0);ctx.scale(.91,.91)}
+      const sit=i===94,chin=i===98,shoulder=[153,sit?96:chin?36:78],hip=add(shoulder,0,52);
+      const hand=[153,sit?160:16];
+      if(sit){rail([125,210],[125,160]);rail([181,210],[181,160]);pad([121,160],[184,160])}
+      else{rail([85,i===96?231:209],[85,16]);rail([234,i===96?231:209],[234,16]);rail([85,16],[234,16]);pad([136,16],[171,16],6)}
+      limb(hip,step(hip,sit||i===97?0:90,45),step(hip,sit||i===97?0:90,90),true,false,sit||i===97?-1.35:0);
+      torso(hip,shoulder);limb(shoulder,joint(shoulder,hand,1),hand);return
+    }
+    if(i===102){
+      rail([132,0],[132,211],10);
+      limb([151,94],[147,49],[143,4],true,false,2.7);
+      torso([151,94],[155,146],false,true);limb([155,146],[155,178],[155,209]);line([153,210],[169,210],5,skin);return
+    }
   }
-  let ankle=[160,205],knee=step(ankle,-90+(squat?24*u:hinge?i===36?19*u:5*u:0),46);
-  let h=step(knee,-90-(squat?75*u:hinge?i===36?50*u:18*u:0),45);
-  let back=-90+(squat?31*u:hinge?65*u:has(19,42,44,58)?63:0);
-  let s=step(h,back,52),arm=90,fore=90,front=false;
-  line([32,213],[288,213],2,steel);
-  if(seated){
-    h=[130,157];knee=[175,157];ankle=step(knee,i===2?90-87*u:90,46);
-    if(i===11) {h[1]-=8*u;knee[1]-=8*u;ankle[1]-=8*u}
-    s=step(h,i===62?-120:-90,52);line([100,170],[156,170],9,steel);line([123,170],[123,210],7,steel)
+  // Coordinates use the floor as a common reference for the athlete and rig.
+  const squat=has(5,6,34,35),hinge=has(36,37,65),lying=has(38,39,55,57);
+  const front=has(8,9,15,16,21,23,24,25,45,46,47);
+  let ankle=[153,205],knee=step(ankle,-90+(squat?25:hinge?i===36?28:7:0)*u,46);
+  let h=step(knee,-90-(squat?83:hinge?i===36?81:25:0)*u,45);
+  if(i===35){h=[148,126+42*u];ankle=[198,205];knee=joint(h,ankle,-1,47)}
+  let s=step(h,-90+(squat?31*u:hinge?66*u:has(19,42,44,58)?63:0),52);
+  let arm=84,fore=88,shoe=0,grip=null,elbowSide=1;
+  if(has(22,40)){
+    // View down onto the bench.
+    pad([160,45],[160,155],36);
+    for(const sign of [-1,1]){
+      const x=160+sign*126;
+      if(i===22)tower(x,75);
+      limb([160+sign*7,145],[160+sign*25,177],[160+sign*31,195],true,false,sign*.55);
+      const hand=[160+sign*(12+64*u),94+21*u];
+      if(i===22)cable([x,199],hand);
+
+    }
+    torso([160,145],[160,93],true);
+    for(const sign of [-1,1]){
+      const hand=[160+sign*(12+64*u),94+21*u];
+      limb([160+sign*16,93],[160+sign*(23+24*u),102+19*u],hand);
+      if(i===40)dumbbell(hand,Math.PI/2)
+    }
+    return
+  }
+  if(has(2,8,9,11,14,15,16,17,20,23,33,46,51,61,62,66)){
+    h=[front?160:120,157];knee=add(h,45,0);ankle=step(knee,i===2?90-87*u:90,48);
+    s=step(h,i===62?-120:-90,52);
+    if(!has(61,62,66))bench(h[0]-19,171,has(8,9,15,16,23,46)?38:53);
+    if(has(2,20,23,46,62))pad(add(h,-15,-4),add(s,-15,-6),10);
+    if(i===11){knee[1]-=9*u;ankle[1]-=9*u;shoe=u*.44}
   }
   if(has(0,1)){
-    h=[113,155];s=step(h,-132,52);
-    knee=step(h,(i===0?-45:0)-55*(1-u),45);
-    ankle=step(knee,(i===0?-45:0)+55*(1-u),46);
-    line(step(ankle,i===0?45:90,30),step(ankle,i===0?225:270,30),7,steel);
-    line([62,123],[108,170],10,steel)
+    const angle=i===0?-45:0;
+    h=[110,156];s=step(h,-129,52);
+    const base=step(h,angle,52),end=step(h,angle,89);
+    ankle=mix(base,end,u);knee=joint(h,ankle,-1,45,46);
+    const foot=step(ankle,angle,9);
+    rail([60,210],[268,210]);rail([84,210],[84,159]);pad([50,119],[100,169]);pad([100,169],[131,169]);
+    const start=step(base,angle+90,40),stop=step(end,angle+90,40);
+    rail(step(start,angle+180,24),step(stop,angle,37));rail(step(stop,angle,37),[264,209]);
+    rail(foot,step(foot,angle+90,40),10);pad(step(foot,angle+90,27),step(foot,angle-90,31),7);
+    plate(step(foot,angle+90,40),15);shoe=(angle-90)*tau/360;
+    grip=[122,161];elbowSide=1
   }
+  if(has(2,3,4,8,9,10,11)){
+    tower(53,92);
+    rail([53,209],[135,209]);
+    if(has(2,3,4)){
+      const pulley=i===2?[192,195]:[86,193];
+      rail(pulley,[pulley[0],210]);line([53,199],pulley,2,chrome);cable(pulley,ankle)
+    }else if(has(8,9)){line([53,199],[160,194],2,chrome);hub([160,194])}
+  }
+  if(i===2){rail(knee,ankle);rail(knee,[143,172]);arm=72;fore=97}
   if(has(3,4)){
-    if(i===3){h=[164,147];s=[216,147];line([151,160],[238,160],9,steel)}
+    if(i===3){h=[164,147];s=[216,147];bench(146,160,91);arm=35;fore=96}
+    else{pad([172,77],[172,125]);rail([188,89],[188,210]);grip=[204,89];limb(h,[153,159],[153,205],true,true)}
     knee=step(h,i===3?180:90,45);ankle=step(knee,(i===3?180:90)+92*u,46);
-    arm=i===3?30:70;fore=i===3?90:90
+    rail(knee,ankle,5);shoe=(i===3?90:0)*tau/360+u*1.6
   }
-  if(i===10){ankle[1]-=11*u;knee[1]-=11*u;h[1]-=11*u;s[1]-=11*u}
-  if(has(7,101)){
-    s=[94,i===7?146:193];h=step(s,(i===7?46:4)-(i===7?62:34)*u,52);
-    ankle=[200,205];knee=step(h,-Math.acos(Math.min(1,Math.hypot(200-h[0],205-h[1])/92))*180/Math.PI+Math.atan2(205-h[1],200-h[0])*180/Math.PI,46);
-    if(i===7){line([63,160],[114,160],9,steel);weight(h)}arm=5;fore=0
+  if(i===5||i===6||i===19||i===34){
+    const x=i===19?198:151;
+    for(const dx of [-51,51]){
+      const p=[x+dx,209];rail(p,[p[0],14]);rail(add(p,-19,0),add(p,19,0));
+      for(let y=24;y<168;y+=12)dot([p[0],y],1.6,black)
+    }
+    rail([x-51,14],[x+51,14]);
+    if(i===6||i===19)rail([x,18],[x,207],4);
+    if(i===6){s[0]=151;rail([151,s[1]],[130,s[1]],5)}
+    if(i===5){rail([61,30],[128,210],10);pad(add(h,-13,-5),add(s,-13,-6));pad(add(s,-10,-11),add(s,11,-11))}
+    if(squat){arm=71+35*u;fore=arm-164}
+  }
+  if(i===7){
+    s=[94,145];h=step(s,45-50*u,52);ankle=[200,205];knee=joint(h,ankle,-1,46,46);
+    bench(55,160,59);grip=h
+  }
+  if(i===10||i===11){
+    rail([90,211],[90,30]);rail([90,209],[189,209]);
+    const y=i===10?51-u*9:141-u*9;
+    rail([90,y],[163,y]);pad([145,y],[166,y]);plate([106,y],14);
+    if(i===10){ankle[1]-=9*u;knee[1]-=9*u;h[1]-=9*u;s[1]-=9*u;shoe=u*.44;grip=[175,73]}
   }
   if(has(12,18)){
-    h=[158,133];line([158,146],[158,208],9,steel);
-    let angle=i===12?119+55*u:142;
-    knee=step(h,angle,45);ankle=step(knee,angle,46);
-    s=step(h,i===12?0:39-77*u,52);arm=110;fore=190
+    h=[158,132];knee=step(h,i===12?119+55*u:142,45);ankle=step(knee,i===12?119+55*u:142,46);
+    s=step(h,i===12?0:38-76*u,52);
+    rail([86,209],[174,209]);rail([149,209],[149,144]);
+    if(i===12){pad([149,145],[225,145]);grip=[241,158];rail([220,156],grip)}
+    else{rail(ankle,[144,143]);pad([125,144],[151,141]);hub(ankle,10);arm=125-75*u;fore=arm-162}
   }
-  if(hanging){
-    arm=i===53?90+60*u:-90+73*u;fore=i===53?90-60*u:-90-73*u;
-    s=[157,(i===53?83-33*cos(60*u*Math.PI/180)*2+48:28+66*cos(73*u*Math.PI/180))];
-    h=step(s,90,52);knee=step(h,90,45);ankle=step(knee,150,46);
-    line([128,i===53?131:28],[185,i===53?131:28],6,steel)
+  if(has(13,43,53)){
+    ctx.translate(16,6);ctx.scale(.90,.90);
+    const dip=i===53;
+    grip=[160,dip?108:14];s=[dip?151-12*u:160,dip?49+32*u:77-52*u];
+    elbowSide=dip?-1:1;
+    h=add(s,0,52);knee=add(h,0,45);ankle=step(knee,150,46);
+    rail([75,227],[241,227]);rail([220,227],[220,grip[1]]);rail([220,grip[1]],grip);
+    pad(add(grip,-8,0),add(grip,15,0),6);
+    if(i===13){tower(85,28);rail([85,191],[85,knee[1]+13]);pad([85,knee[1]+13],[170,knee[1]+13]);line([85,28],[220,28],2,chrome)}
   }
-  if(bench){
-    h=[158,150];s=[210,150];knee=[113,150];ankle=[113,196];line([121,164],[234,164],10,steel);
-    arm=-90-88*u;fore=-90+68*u;
-    if(i===55){arm=-75;fore=-90+103*u}
-    if(has(40,22)){
-      line([160,58],[160,177],28,steel);
-      torso([160,160],[160,108]);
-      for(let side of [-1,1]){
-        let shoulder=[160+side*14,108],e=step(shoulder,90-side*(12+67*u),38);
-        line([160,108],shoulder,15,pale);
-        let hand=step(e,90-side*(-32+87*u),34);
-        limb(shoulder,e,hand,accent,12);weight(hand)
-      }
-      return;}
-  }
-  if(i===63){
-    ankle=[232,193];knee=step(ankle,-106-60*u,46);h=step(knee,142+40*u,45);
-    s=step(h,-63-38*u,52);line([64,207],[243,207],5,steel)
+  if(lying){
+    h=[158,157];s=[210,157];knee=[113,157];ankle=[108,205];shoe=Math.PI;
+    bench(126,172,111);
+    if(i!==55){rail([244,210],[244,63]);rail([244,84],[230,84]);hub([244,84]);grip=[210-12*u,94+47*u];elbowSide=-1}
+    else {arm=-79;fore=-90+101*u}
   }
   if(i===41){
-    let tilt=-23+18*u;ankle=[70,206];knee=step(ankle,tilt,45);h=step(knee,tilt,45);s=step(h,tilt,52);
-    arm=90+Math.acos((208-s[1])/66)*180/Math.PI;fore=180-arm
+    ankle=[70,205];knee=step(ankle,-24+18*u,45);h=step(knee,-24+18*u,45);s=step(h,-24+18*u,52);grip=[201,209];shoe=1.12
   }
-  if(has(8,9)){front=true;h=[160,150];s=[160,98]}
-  if(has(14,17,19,42,44,63)){arm=(seated?10:84)+90*u;fore=seated?-20*u:83}
-  if(has(15,16)){arm=-90-112*u;fore=-90+32*u}
-  if(has(20,21)){arm=90-90*u;fore=0;if(i===21)front=true}
-  if(has(23,45,46)){front=true;arm=5-74*u;fore=-90}
-  if(has(24,47)){front=true;arm=85-85*u;fore=arm-8}
-  if(i===25){front=true;arm=90-99*u;fore=90+62*u}
+  if(has(14,17,20)){
+    if(i===14){tower(260,90);grip=[183-48*u,108+15*u];knee=[164,152];ankle=[206,166];rail([195,185],[217,146]);rail([206,165],[206,210]);shoe=-1.05}
+    if(i===17){grip=[182-44*u,102+17*u];rail([210,210],[210,54]);rail([210,54],grip);plate([210,54]);pad([137,109],[137,136])}
+    if(i===20){grip=[146+37*u,112-7*u];rail([80,210],[80,41]);rail([80,41],grip);plate([80,41]);tower(54,50)}
+  }
+  if(has(15,16,21,24,25,26,27,28,29,30,31,32,65)){
+    if(has(15,16))tower(255,17);
+    else if(has(21,24)){tower(36,44);tower(284,44)}
+    else tower(i===32?62:251,12)
+  }
+  if(has(19,42,44)){arm=82+74*u;fore=90}
+  if(i===44){bench(207,133,66);limb(s,[219,95],[232,124],false,true)}
+  if(has(23,45,46)){arm=4-75*u;fore=-90}
+  if(i===23){rail([90,209],[90,66]);rail([230,209],[230,66]);rail([90,209],[230,209])}
+  if(has(24,47)){arm=85-85*u;fore=arm-8}
+  if(i===25){arm=90-99*u;fore=90+62*u}
   if(has(26,27,33,48,49,50,51,52)){arm=has(33,51)?49:82;fore=arm-131*u}
-  if(has(28,29,30,31)){arm=90;fore=-15+104*u}
+  if(i===33){rail([136,210],[136,118]);pad([119,112],[146,139])}
+  if(has(28,29,30,31)){arm=86;fore=-15+104*u}
   if(has(32,54,56)){arm=-94;fore=-210+120*u}
   if(i===58){arm=169;fore=85+84*u}
-  if(has(5,6,34)){arm=62+31*u;fore=-110+31*u}
-  if(has(36,37)){arm=79+16*u;fore=arm}
-  if(has(0,1)){arm=53;fore=68}
-
-  if(i===21){arm=15+67*u;fore=arm+37*u}
-
-  if(i===65){arm=-60+170*u;fore=arm+12}
+  if(has(36,37)){grip=[170,s[1]+Math.sqrt(Math.max(0,64*64-(170-s[0])**2))]}
+  if(i===65){arm=-60+170*u;fore=arm+12;plate([251,173],23)}
+  if(i===63){
+    ankle=[232,193];knee=step(ankle,-106-60*u,46);h=step(knee,142+40*u,45);
+    s=step(h,-63-38*u,52);rail([64,207],[243,207]);pad(add(h,-15,11),add(h,15,11));plate([260,178],25);grip=add(s,62-45*u,8+14*u)
+  }
   if(has(59,60,61,62,64,66)){
-    for(let sign of [-1,1]){
-      let p=a+(sign===1?0:Math.PI),cycle=has(61,62,66);
-      let foot=cycle?[h[0]+(i===62?66:34)+18*cos(p),h[1]+(i===62?14:35)+18*sin(p)]:[160+35*cos(p),192+13*sin(p)];
-      let k=step(h,Math.atan2(foot[1]-h[1],foot[0]-h[0])*180/Math.PI-Math.acos(Math.min(1,Math.hypot(foot[1]-h[1],foot[0]-h[0])/92))*180/Math.PI,46);
-      limb(h,k,foot,sign===1?accent:far,15);
-      let e=step(s,i===66?44+35*cos(p):cycle?44:90+37*cos(p),33);limb(s,e,step(e,i===66?-30+25*cos(p):cycle?-9:9+37*cos(p),33),sign===1?blue:far,11)
+    const cycle=has(61,62,66),center=add(h,i===62?62:28,i===62?14:33);
+    if(cycle){
+      rail([78,209],[263,209]);rail([119,208],center);rail(center,[220,181]);rail(center,add(h,0,13));pad(add(h,-13,13),add(h,13,13));
+      if(i!==62)s=step(h,i===66?-68:-58,52);
+      plate([218,179],32);hub(center,10);
+      if(i===66)for(let j=0;j<10;j++)line([218,179],step([218,179],j*36+t*720,26),2,metal)
     }
-    torso(h,s);return
+    if(has(59,60)){rail([224,211],[244,90]);pad([225,86],[252,80],8);rail([60,211],[251,211]);hub([65,210]);hub([242,210])}
+    if(i===60){rail([218,178],[219,208]);plate([80,180],27);h=[145,123];s=[153,72]}
+    if(i===64){rail([119,211],[235,211]);rail([235,211],[235,85]);rail([210,89],[235,85]);h=[149,119];s=[162,69]}
+    for(const sign of [-1,1]){
+      const p=a+(sign===1?0:Math.PI);
+      let foot=cycle?add(center,18*cos(p),18*sin(p)):i===60?[153+32*cos(p),191+10*sin(p)]:[153+31*cos(p),205+Math.min(0,29*sin(p))];
+      if(i===64)foot=[155+21*cos(p),180+20*sin(p)];
+      if(cycle)rail(center,foot,4);
+      if(i===60)rail([80,180],add(foot,26,8),4);
+      if(i===64)rail(add(foot,6,12),[161,207],4);
+      if(i!==59)pad(add(foot,-7,11),add(foot,21,11),5);
+      const hand=i===59?step(step(s,90+38*cos(p),32),-19+38*cos(p),32):i===62?[147,158]:i===64?[211,89]:i===61?[202,113]:[198+14*cos(p),115+6*cos(p)];
+      if(i===61)rail([218,179],hand);
+      if(has(60,66))rail([218,178],hand,5);
+      if(sign===1)torso(h,s);
+      limb(h,joint(h,foot,-1,46),foot,true,sign<0);
+      limb(s,joint(s,hand),hand,false,sign<0)
+    }
+    return
   }
-  if(i===35||i===4)limb(h,i===4?[160,158]:[105,166+27*u],i===4?[160,205]:[63,205],far,15);
-  if(!front||bench)limb(h,knee,ankle,lower?accent:far,16);
-  else for(let sign of [-1,1]){
-    let spread=has(8,9)?(i===8?u:1-u)*40:8;
-    let k=[h[0]+sign*(12+spread),h[1]+(seated?12:45)];
-    limb(h,k,[k[0]+sign*3,k[1]+44],lower?accent:far,15)
+  if(i===35||i===4){
+    const foot=i===4?[153,205]:[94,204];
+    limb(h,joint(h,foot,-1,47),foot,true,true,i===35?1.14:0)
   }
-  torso(h,s);
-  for(let sign of front?[-1,1]:[1]){
-    let pivot=[s[0]+(front?sign*13:0),s[1]],e=step(pivot,sign===1?arm:180-arm,33),hand=step(e,sign===1?fore:180-fore,33);
-    if(front)line(s,pivot,14,pale);
-    limb(pivot,e,hand,lower?pale:accent,11);
-    if(has(5,6,34,35,36,37,38,39,40,42,44,45,46,47,48,49,50,51,52,54,55,56,57,58))weight(has(5,6,34)?s:hand);
+  if(!front)limb(h,knee,ankle,true,false,shoe);
+  else for(const sign of [-1,1]){
+    const spread=has(8,9)?(i===8?u:1-u)*40:8;
+    const k=add(h,sign*(12+spread),has(8,9,15,16,23,46)?8:45);
+    limb(add(h,sign*6,0),k,add(k,sign*3,45),true,false,sign===1?0:Math.PI);
+    if(has(8,9)){const p=add(k,sign*(i===8?10:-10),0);rail([160,194],p);pad(add(p,0,-6),add(p,0,6))}
+  }
+  torso(h,s,front,lying||i===7);
+  if(has(2,3,4)){hub(knee);pad(add(ankle,-6,-5),add(ankle,5,-5),12)}
+  let hands=[];
+  for(const sign of front?[-1,1]:[1]){
+    const shoulder=add(s,front?sign*16:0,0);
+    let e=step(shoulder,sign===1?arm:180-arm,32),hand=step(e,sign===1?fore:180-fore,32);
+    if(has(15,16))grip=[160+sign*(i===15?44:16),51+53*u];
+    if(i===21)grip=[160+sign*(76-68*u),75+26*u];
+    if(has(8,9))grip=add(h,sign*26,0);
+    if(i===19)grip=[198,s[1]+62-38*u];
+    if(grip){hand=grip;e=joint(shoulder,hand,has(15,16,21)?sign:elbowSide)}
+    if(i===16)e=add(shoulder,sign*(14+12*sin(Math.PI*u)),-28+56*u);
+    if(i===14)cable([260,90],hand);
+    if(i===21)cable([160+sign*124,44],hand);
+    if(i===24)cable([160+sign*124,199],hand);
+    if(has(26,27))cable([251,199],hand);
+    if(has(28,29,30,31,65))cable([251,12],hand);
+    if(i===32)cable([62,12],hand);
+    if(i===63)cable([260,178],hand);
+    if(i===23)rail([160+sign*70,66],hand,5);
+    limb(shoulder,e,hand);hands.push(hand);
+    if(has(35,39,44,46,47,48,50,51,52,56,58))dumbbell(hand,i===52?u*Math.PI/2:0);
+    if(has(19,33,36,37,38,42,49,54,55,57))barbell(hand,has(36,37,38,42,57)?17:11)
+  }
+  if(has(6,34,7))barbell(i===7?h:s,16);
+  if(has(15,16,25,45)){
+    const [left,right]=hands,mid=mix(left,right,.5);
+    if(has(15,16)){rail([255,17],[160,17]);cable([160,17],mid);pad([136,145],[184,145],8)}
+    if(i===25)cable([251,199],mid);
+    line(add(left,-9,0),add(right,9,0),3,chrome);
+    if(i===45)for(const [p,dx] of [[left,-14],[right,14]])pad(add(p,dx,-12),add(p,dx,12),8)
   }
 }
 function openTechnique(i){
@@ -1503,8 +1740,9 @@ function openTechnique(i){
     range.value=Math.round(t*1000);
     if(photo)return;
     if(still){
+      techniquePose(ctx,i,t);
       caption.style.borderBottom='3px solid #c2fa64';
-      caption.style.width=(50+65*(1-Math.cos(t*Math.PI*2)))+'px';
+      caption.style.width=(42+18*(1-Math.cos(t*Math.PI*2)))+'px';
       caption.textContent=t<.5?'Вдох':'Выдох';}
     else {
       techniquePose(ctx,i,t);
@@ -1523,12 +1761,12 @@ function openTechnique(i){
   }
   function mode(value){
     photo=value;
-    if(photo||still)loadFrames();
-    if(still)showFrame(photo?index:0);
+    if(photo)loadFrames();
+
     sheet.classList.toggle('show-photos',photo);
-    canvas.hidden=photo||still;caption.hidden=photo;
+    canvas.hidden=photo;caption.hidden=photo;
     motion.setAttribute('aria-pressed',String(!photo));photos.setAttribute('aria-pressed',String(photo));
-    find('footer').textContent=photo||still?(frames[0].includes('-')?'Фото · Free Exercise DB / yuhonas':'ИИ-иллюстрация · ориентир для позы'):'Схема движения · оборудование показано условно';
+    find('footer').textContent=photo?(frames[0].includes('-')?'Фото · Free Exercise DB / yuhonas':'ИИ-иллюстрация · ориентир для позы'):'Схема движения';
     sync()
   }
   motion.onclick=()=>mode(false);photos.onclick=()=>mode(true);

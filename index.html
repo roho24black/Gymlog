@@ -971,6 +971,22 @@ body button.tech-open{margin-left:auto;display:grid;place-items:center;flex:none
 .tech-tools button:first-child,.tech-photos button[aria-pressed=true]{background:#c2fa64;color:#151813}
 .tech-photos button{flex:1}
 .tech-sheet aside b{color:inherit;margin-right:4px}
+.tech-sheet{padding:12px 15px 16px}
+.tech-mast{isolation:isolate;overflow:hidden;position:relative;background:linear-gradient(115deg,#d6ff88,#b8f851 75%,#91cb36);color:#14180e;padding:15px 29% 15px 16px;border-radius:20px;margin:0 -3px}
+.tech-mast:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 112% 70%,transparent 0 8px,#28391a22 8px 9px);mask-image:linear-gradient(90deg,transparent 30%,black)}
+.tech-mast .plate{width:36%;right:calc(26px - 18%)}
+.tech-mast .plate b{font-size:8px;color:#eee}
+.tech-mast .plate b:last-child{color:#c2fa64}
+.tech-mast h2{margin:5px 0 7px;font-size:clamp(20px,5.6vw,25px);font-weight:850;letter-spacing:-.7px;overflow-wrap:anywhere;line-height:1.04}
+.tech-mast small,.tech-mast strong{display:block;color:#27361b;font-size:12px;line-height:1.25;letter-spacing:0}
+.tech-mast small{font-weight:750}
+.tech-mast .tech-close{position:absolute;top:50%;transform:translateY(-50%);right:7px;border-radius:50%;background:#121611;color:#fff;width:38px;height:38px;font-size:23px}
+.tech-sheet .tech-nav{margin:10px 0}
+.tech-frame{border:1px solid #ffffff17}
+.tech-frame canvas{background:radial-gradient(ellipse at 60% 85%,#283443,#10151a 80%)}
+.tech-tools{padding-bottom:10px;border-bottom:1px solid #ffffff12;margin-bottom:12px}
+.tech-sheet p b{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){.tech-mast .plate{animation:plateEnter .45s ease-out}}
 </style>
 </head>
 <body>
@@ -1397,7 +1413,15 @@ function techniquePose(ctx,i,t){
     })
   }
   ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,320,230);ctx.lineCap='round';
-  for(let x=10;x<320;x+=20)for(let y=10;y<230;y+=20)dot([x,y],.75,'#34424e');
+  // The same fine concentric rings as the dashboard plate.
+  ctx.save();
+  ctx.strokeStyle='#c2fa6416';ctx.lineWidth=.85;
+  for(let radius=53;radius<176;radius+=9){
+    ctx.beginPath();ctx.arc(338,-20,radius,0,tau);ctx.stroke()
+  }
+  for(let x=14;x<310;x+=8)line([x,222],[x,222-(x%40===14?5:2)],1,'#93a9b559');
+  for(let y=18;y<207;y+=16)for(let x=17;x<310;x+=16)dot([x,y],.65,'#53677a88');
+  ctx.restore();
   if(swim){
     const style=i===72?[70,71,69,68][Math.min(3,Math.floor(t*4))]:i;
     const v=i===72?a*4:a;
@@ -1411,7 +1435,7 @@ function techniquePose(ctx,i,t){
       limb(hip,k,foot,true);line(foot,step(foot,180-side*(bend*58+(style===76||frog?0:12*sin(fly?v*2:p))),16),7,skin);
       const s=[189,115+side*15],sweep=(1-cos(fly?v:p))/2;
       let angle=side*158*sweep,fore=angle-side*(sin(fly?v:p)>0?65:12)*sin(sweep*Math.PI);
-      if(frog){angle=side*(8+115*(1-cos(v))/2);fore=-side*(12+54*bend)}
+      if(frog){angle=side*(8+115*(1-cos(v))/2);fore=-side*(8+20*bend)}
       if([74,75,77].includes(style))angle=fore=-side*9;
       const e=step(s,angle,35);limb(s,e,step(e,fore,37))
     }
@@ -1434,7 +1458,7 @@ function techniquePose(ctx,i,t){
     if(has(79,80,81,82,83,84,99)){
       const side=has(81,82),low=i===99,forearm=side||i===79;
       if(i===82){ctx.translate(320,0);ctx.scale(-1,1)}
-      const tilt=low?-4:side?-19:forearm?-12:-25,foot=[82,205],k=step(foot,tilt,45),hip=step(k,tilt,46),shoulder=step(hip,tilt,52);
+      const tilt=low?-6:side?-19:forearm?-12:-25,foot=[82,205],k=step(foot,tilt,45),hip=step(k,tilt,46),shoulder=step(hip,tilt,52);
       const hand=[shoulder[0]+(forearm?33:0),209];
       if(side){
         const top=add(shoulder,-4,-15),bottom=add(shoulder,4,15);
@@ -1442,10 +1466,10 @@ function techniquePose(ctx,i,t){
         torso(hip,shoulder,true);
         limb(top,add(top,0,-31),add(top,0,-63));
       }else{
-        limb(shoulder,forearm?[shoulder[0],208]:joint(shoulder,hand),hand,false,true);
+        limb(shoulder,forearm?[shoulder[0],208]:(low?add(hand,-20,-23):joint(shoulder,hand)),hand,false,true);
         torso(hip,shoulder);
         if(i===83)limb(shoulder,step(shoulder,tilt,32),step(shoulder,tilt,64));
-        else limb(shoulder,forearm?[shoulder[0],208]:joint(shoulder,hand),hand)
+        else limb(shoulder,forearm?[shoulder[0],208]:(low?add(hand,-20,-23):joint(shoulder,hand)),hand)
       }
       limb(hip,k,foot,true,false,1.22);
       if(i===84)limb(hip,step(hip,186,45),step(hip,186,91),true,false,1.6);
@@ -1464,7 +1488,7 @@ function techniquePose(ctx,i,t){
       if(i===100)for(const sign of [-1,1]){
         const p=add(shoulder,sign*23,62);
         limb(add(shoulder,sign*15,0),add(shoulder,sign*22,31),p);dumbbell(p)
-      }else limb(shoulder,add(shoulder,13,28),add(shoulder,i===88?10:43,i===88?42:16));
+      }else limb(shoulder,add(shoulder,13,28),add(shoulder,i===88?35:43,i===88?26:16));
       return
     }
     if(has(89,90,91,95,101)){
@@ -1499,7 +1523,7 @@ function techniquePose(ctx,i,t){
   let h=step(knee,-90-(squat?83:hinge?i===36?81:25:0)*u,45);
   if(i===35){h=[148,126+42*u];ankle=[198,205];knee=joint(h,ankle,-1,47)}
   let s=step(h,-90+(squat?31*u:hinge?66*u:has(19,42,44,58)?63:0),52);
-  let arm=84,fore=88,shoe=0,grip=null,elbowSide=1;
+  let arm=90,fore=84,shoe=0,grip=null,elbowSide=1;
   if(has(22,40)){
     // View down onto the bench.
     pad([160,45],[160,155],36);
@@ -1507,14 +1531,14 @@ function techniquePose(ctx,i,t){
       const x=160+sign*126;
       if(i===22)tower(x,75);
       limb([160+sign*7,145],[160+sign*25,177],[160+sign*31,195],true,false,sign*.55);
-      const hand=[160+sign*(12+64*u),94+21*u];
+      const hand=[160+sign*(10+66*u),82+16*u];
       if(i===22)cable([x,199],hand);
 
     }
     torso([160,145],[160,93],true);
     for(const sign of [-1,1]){
-      const hand=[160+sign*(12+64*u),94+21*u];
-      limb([160+sign*16,93],[160+sign*(23+24*u),102+19*u],hand);
+      const hand=[160+sign*(10+66*u),82+16*u];
+      limb([160+sign*16,93],[160+sign*(27+21*u),104+5*u],hand);
       if(i===40)dumbbell(hand,Math.PI/2)
     }
     return
@@ -1547,9 +1571,9 @@ function techniquePose(ctx,i,t){
       rail(pulley,[pulley[0],210]);line([53,199],pulley,2,chrome);cable(pulley,ankle)
     }else if(has(8,9)){line([53,199],[160,194],2,chrome);hub([160,194])}
   }
-  if(i===2){rail(knee,ankle);rail(knee,[143,172]);arm=72;fore=97}
+  if(i===2){rail(knee,ankle);rail(knee,[143,172]);arm=90;fore=46}
   if(has(3,4)){
-    if(i===3){h=[164,147];s=[216,147];bench(146,160,91);arm=35;fore=96}
+    if(i===3){h=[164,147];s=[216,147];bench(146,160,91);arm=73;fore=20}
     else{pad([172,77],[172,125]);rail([188,89],[188,210]);grip=[204,89];limb(h,[153,159],[153,205],true,true)}
     knee=step(h,i===3?180:90,45);ankle=step(knee,(i===3?180:90)+92*u,46);
     rail(knee,ankle,5);shoe=(i===3?90:0)*tau/360+u*1.6
@@ -1564,11 +1588,11 @@ function techniquePose(ctx,i,t){
     if(i===6||i===19)rail([x,18],[x,207],4);
     if(i===6){s[0]=151;rail([151,s[1]],[130,s[1]],5)}
     if(i===5){rail([61,30],[128,210],10);pad(add(h,-13,-5),add(s,-13,-6));pad(add(s,-10,-11),add(s,11,-11))}
-    if(squat){arm=71+35*u;fore=arm-164}
+    
   }
   if(i===7){
     s=[94,145];h=step(s,45-50*u,52);ankle=[200,205];knee=joint(h,ankle,-1,46,46);
-    bench(55,160,59);grip=h
+    bench(55,160,59);grip=h;elbowSide=-1
   }
   if(i===10||i===11){
     rail([90,211],[90,30]);rail([90,209],[189,209]);
@@ -1581,14 +1605,14 @@ function techniquePose(ctx,i,t){
     s=step(h,i===12?0:38-76*u,52);
     rail([86,209],[174,209]);rail([149,209],[149,144]);
     if(i===12){pad([149,145],[225,145]);grip=[241,158];rail([220,156],grip)}
-    else{rail(ankle,[144,143]);pad([125,144],[151,141]);hub(ankle,10);arm=125-75*u;fore=arm-162}
+    else{rail(ankle,[144,143]);pad([125,144],[151,141]);hub(ankle,10);arm=133-75*u;fore=arm-134}
   }
   if(has(13,43,53)){
     ctx.translate(16,6);ctx.scale(.90,.90);
     const dip=i===53;
-    grip=[160,dip?108:14];s=[dip?151-12*u:160,dip?49+32*u:77-52*u];
-    elbowSide=dip?-1:1;
-    h=add(s,0,52);knee=add(h,0,45);ankle=step(knee,150,46);
+    grip=[160,dip?108:14];s=[dip?160+16*u:157-14*u,dip?46+34*u:77-51*u];
+    elbowSide=1;
+    h=add(s,dip?-14*u:8*u,52);knee=add(h,0,45);ankle=step(knee,150,46);
     rail([75,227],[241,227]);rail([220,227],[220,grip[1]]);rail([220,grip[1]],grip);
     pad(add(grip,-8,0),add(grip,15,0),6);
     if(i===13){tower(85,28);rail([85,191],[85,knee[1]+13]);pad([85,knee[1]+13],[170,knee[1]+13]);line([85,28],[220,28],2,chrome)}
@@ -1596,38 +1620,38 @@ function techniquePose(ctx,i,t){
   if(lying){
     h=[158,157];s=[210,157];knee=[113,157];ankle=[108,205];shoe=Math.PI;
     bench(126,172,111);
-    if(i!==55){rail([244,210],[244,63]);rail([244,84],[230,84]);hub([244,84]);grip=[210-12*u,94+47*u];elbowSide=-1}
-    else {arm=-79;fore=-90+101*u}
+    if(i!==55){rail([244,210],[244,63]);rail([244,84],[230,84]);hub([244,84]);grip=[209-(i===57?17:22)*u,94+47*u];elbowSide=-1}
+    else {arm=-80;fore=-77+93*u}
   }
   if(i===41){
     ankle=[70,205];knee=step(ankle,-24+18*u,45);h=step(knee,-24+18*u,45);s=step(h,-24+18*u,52);grip=[201,209];shoe=1.12
   }
   if(has(14,17,20)){
-    if(i===14){tower(260,90);grip=[183-48*u,108+15*u];knee=[164,152];ankle=[206,166];rail([195,185],[217,146]);rail([206,165],[206,210]);shoe=-1.05}
-    if(i===17){grip=[182-44*u,102+17*u];rail([210,210],[210,54]);rail([210,54],grip);plate([210,54]);pad([137,109],[137,136])}
-    if(i===20){grip=[146+37*u,112-7*u];rail([80,210],[80,41]);rail([80,41],grip);plate([80,41]);tower(54,50)}
+    if(i===14){tower(260,90);grip=[183-40*u,111+19*u];knee=[164,152];ankle=[206,166];rail([195,185],[217,146]);rail([206,165],[206,210]);shoe=-1.05}
+    if(i===17){grip=[182-38*u,108+19*u];rail([210,210],[210,54]);rail([210,54],grip);plate([210,54]);pad([137,109],[137,136])}
+    if(i===20){grip=[141+42*u,113-8*u];rail([80,210],[80,41]);rail([80,41],grip);plate([80,41]);tower(54,50)}
   }
   if(has(15,16,21,24,25,26,27,28,29,30,31,32,65)){
     if(has(15,16))tower(255,17);
     else if(has(21,24)){tower(36,44);tower(284,44)}
     else tower(i===32?62:251,12)
   }
-  if(has(19,42,44)){arm=82+74*u;fore=90}
-  if(i===44){bench(207,133,66);limb(s,[219,95],[232,124],false,true)}
+  if(has(19,42,44)){arm=91+64*u;fore=88-14*u}
+  if(i===44){bench(207,133,66);limb(s,joint(s,[232,124]),[232,124],false,true)}
   if(has(23,45,46)){arm=4-75*u;fore=-90}
   if(i===23){rail([90,209],[90,66]);rail([230,209],[230,66]);rail([90,209],[230,209])}
   if(has(24,47)){arm=85-85*u;fore=arm-8}
-  if(i===25){arm=90-99*u;fore=90+62*u}
+  if(i===25){arm=90-88*u;fore=90+43*u}
   if(has(26,27,33,48,49,50,51,52)){arm=has(33,51)?49:82;fore=arm-131*u}
   if(i===33){rail([136,210],[136,118]);pad([119,112],[146,139])}
-  if(has(28,29,30,31)){arm=86;fore=-15+104*u}
-  if(has(32,54,56)){arm=-94;fore=-210+120*u}
-  if(i===58){arm=169;fore=85+84*u}
+  if(has(28,29,30,31)){arm=88;fore=-14+99*u}
+  if(has(32,54,56)){arm=-101;fore=-215+111*u}
+  if(i===58){arm=161;fore=80+78*u}
   if(has(36,37)){grip=[170,s[1]+Math.sqrt(Math.max(0,64*64-(170-s[0])**2))]}
-  if(i===65){arm=-60+170*u;fore=arm+12;plate([251,173],23)}
+  if(i===65){arm=-48+155*u;fore=arm-10-25*sin(Math.PI*u);plate([251,173],23)}
   if(i===63){
     ankle=[232,193];knee=step(ankle,-106-60*u,46);h=step(knee,142+40*u,45);
-    s=step(h,-63-38*u,52);rail([64,207],[243,207]);pad(add(h,-15,11),add(h,15,11));plate([260,178],25);grip=add(s,62-45*u,8+14*u)
+    s=step(h,-63-38*u,52);rail([64,207],[243,207]);pad(add(h,-15,11),add(h,15,11));plate([260,178],25);grip=add(s,62-39*u,8+16*u)
   }
   if(has(59,60,61,62,64,66)){
     const cycle=has(61,62,66),center=add(h,i===62?62:28,i===62?14:33);
@@ -1648,7 +1672,7 @@ function techniquePose(ctx,i,t){
       if(i===60)rail([80,180],add(foot,26,8),4);
       if(i===64)rail(add(foot,6,12),[161,207],4);
       if(i!==59)pad(add(foot,-7,11),add(foot,21,11),5);
-      const hand=i===59?step(step(s,90+38*cos(p),32),-19+38*cos(p),32):i===62?[147,158]:i===64?[211,89]:i===61?[202,113]:[198+14*cos(p),115+6*cos(p)];
+      const hand=i===59?step(step(s,90+38*cos(p),32),-19+38*cos(p),32):i===62?[147,158]:i===64?[211,89]:i===61?[202,113]:i===60?[193+12*cos(p),104+4*cos(p)]:[192+10*cos(p),111+4*cos(p)];
       if(i===61)rail([218,179],hand);
       if(has(60,66))rail([218,178],hand,5);
       if(sign===1)torso(h,s);
@@ -1674,12 +1698,27 @@ function techniquePose(ctx,i,t){
   for(const sign of front?[-1,1]:[1]){
     const shoulder=add(s,front?sign*16:0,0);
     let e=step(shoulder,sign===1?arm:180-arm,32),hand=step(e,sign===1?fore:180-fore,32);
-    if(has(15,16))grip=[160+sign*(i===15?44:16),51+53*u];
+    if(has(15,16))grip=[160+sign*(i===15?44:22),51+53*u];
     if(i===21)grip=[160+sign*(76-68*u),75+26*u];
     if(has(8,9))grip=add(h,sign*26,0);
-    if(i===19)grip=[198,s[1]+62-38*u];
+    if(i===19)grip=[198,s[1]+62-33*u];
     if(grip){hand=grip;e=joint(shoulder,hand,has(15,16,21)?sign:elbowSide)}
-    if(i===16)e=add(shoulder,sign*(14+12*sin(Math.PI*u)),-28+56*u);
+    // Profile projection: a bent elbow moves partly out of the picture plane.
+    // Keep the wrist above the elbow through presses and below it on rows.
+    if(lying&&i!==55){
+      // The upper arm is foreshortened as the bar descends.
+      const bend=sin(Math.PI*u);
+      e=add(hand,-4*u-13*bend,32-3*bend)
+    }
+    if(has(14,17,63))e=mix(e,add(hand,-31,4),.35*u);
+    if(i===20)e=mix(e,add(hand,-30,14-12*u),.3*(1-u));
+    if(i===19)e=mix(e,add(hand,-6-12*u,-29),.18);
+    if(i===41)e=add(hand,-5-12*u,-31+6*u);
+    if(has(5,6,34)){
+      hand=add(s,13,0);e=add(s,-7+5*u,24)
+    }
+    if(i===21)e=add(shoulder,sign*(30-22*u),24+20*u);
+    if(i===16)e=add(shoulder,sign*(14+11*sin(Math.PI*u)),-27+54*u);
     if(i===14)cable([260,90],hand);
     if(i===21)cable([160+sign*124,44],hand);
     if(i===24)cable([160+sign*124,199],hand);
@@ -1706,7 +1745,7 @@ function openTechnique(i){
   const still=i>=79&&![92,93].includes(i);
   const sheet=document.createElement('dialog');
   sheet.className='tech-sheet';sheet.setAttribute('aria-labelledby','tech-title');
-  sheet.innerHTML='<button class="tech-close" aria-label="Закрыть">×</button><small>ТЕХНИКА</small><h2 id="tech-title">'+esc(name)+'</h2><strong>'+esc(muscle)+'</strong>'+
+  sheet.innerHTML='<div class="tech-mast"><button class="tech-close" aria-label="Закрыть">×</button><small>Техника</small><h2 id="tech-title">'+esc(name)+'</h2><strong>'+esc(muscle)+'</strong>'+weightPlateHtml()+'</div>'+
     '<div class="tech-nav"><button aria-pressed="true">Механика</button><button>Фото</button></div>'+
     '<div class="tech-frame"><canvas width="640" height="460"></canvas><div class="tech-caption"></div></div>'+
     '<div class="tech-tools"><button aria-label="Пауза"></button><input type="range" min="0" max="1000" value="0" aria-label="Положение в цикле"><button aria-label="Скорость">1×</button></div>'+

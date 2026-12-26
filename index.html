@@ -972,21 +972,19 @@ body button.tech-open{margin-left:auto;display:grid;place-items:center;flex:none
 .tech-photos button{flex:1}
 .tech-sheet aside b{color:inherit;margin-right:4px}
 .tech-sheet{padding:12px 15px 16px}
-.tech-mast{isolation:isolate;overflow:hidden;position:relative;background:linear-gradient(115deg,#d6ff88,#b8f851 75%,#91cb36);color:#14180e;padding:15px 29% 15px 16px;border-radius:20px;margin:0 -3px}
-.tech-mast:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 112% 70%,transparent 0 8px,#28391a22 8px 9px);mask-image:linear-gradient(90deg,transparent 30%,black)}
-.tech-mast .plate{width:36%;right:calc(26px - 18%)}
-.tech-mast .plate b{font-size:8px;color:#eee}
-.tech-mast .plate b:last-child{color:#c2fa64}
+.tech-mast{isolation:isolate;overflow:hidden;position:relative;background:linear-gradient(112deg,#d6ff88,#bbf759 78%,#a7e644);color:#14180e;padding:15px 65px 15px 16px;border-radius:20px;margin:0 -3px}
+.tech-flow{position:absolute;inset:0 0 0 auto;height:100%;width:48%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000)}
+.tech-mast small:before{content:"";display:inline-block;width:15px;height:9px;margin-right:6px;transform:skewX(-22deg);background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 5px)}
 .tech-mast h2{margin:5px 0 7px;font-size:clamp(20px,5.6vw,25px);font-weight:850;letter-spacing:-.7px;overflow-wrap:anywhere;line-height:1.04}
 .tech-mast small,.tech-mast strong{display:block;color:#27361b;font-size:12px;line-height:1.25;letter-spacing:0}
 .tech-mast small{font-weight:750}
-.tech-mast .tech-close{position:absolute;top:50%;transform:translateY(-50%);right:7px;border-radius:50%;background:#121611;color:#fff;width:38px;height:38px;font-size:23px}
+.tech-mast .tech-close{position:absolute;top:12px;right:12px;border-radius:13px;background:#1f310e15;color:#19240e;width:38px;height:38px;font-size:23px}
 .tech-sheet .tech-nav{margin:10px 0}
 .tech-frame{border:1px solid #ffffff17}
 .tech-frame canvas{background:radial-gradient(ellipse at 60% 85%,#283443,#10151a 80%)}
 .tech-tools{padding-bottom:10px;border-bottom:1px solid #ffffff12;margin-bottom:12px}
 .tech-sheet p b{font-variant-numeric:tabular-nums}
-@media(prefers-reduced-motion:no-preference){.tech-mast .plate{animation:plateEnter .45s ease-out}}
+@media(prefers-reduced-motion:no-preference){.tech-flow{animation:flowIn .55s ease-out}@keyframes flowIn{from{opacity:0;transform:translateX(15px)}}}
 </style>
 </head>
 <body>
@@ -1745,7 +1743,7 @@ function openTechnique(i){
   const still=i>=79&&![92,93].includes(i);
   const sheet=document.createElement('dialog');
   sheet.className='tech-sheet';sheet.setAttribute('aria-labelledby','tech-title');
-  sheet.innerHTML='<div class="tech-mast"><button class="tech-close" aria-label="Закрыть">×</button><small>Техника</small><h2 id="tech-title">'+esc(name)+'</h2><strong>'+esc(muscle)+'</strong>'+weightPlateHtml()+'</div>'+
+  sheet.innerHTML='<div class="tech-mast"><button class="tech-close" aria-label="Закрыть">×</button><small>Техника</small><h2 id="tech-title">'+esc(name)+'</h2><strong>'+esc(muscle)+'</strong><svg class="tech-flow" aria-hidden="true" viewBox="0 0 160 110" preserveAspectRatio="none" fill="none" stroke="#1b330e" stroke-opacity=".33" stroke-width=".85">'+Array.from({length:17},(_,j)=>'<path d="M-5 '+(109+j*4)+' C80 '+(110+j*2)+' 54 '+(12+j*5)+' 172 '+(-17+j*7)+'"/>').join('')+'</svg></div>'+
     '<div class="tech-nav"><button aria-pressed="true">Механика</button><button>Фото</button></div>'+
     '<div class="tech-frame"><canvas width="640" height="460"></canvas><div class="tech-caption"></div></div>'+
     '<div class="tech-tools"><button aria-label="Пауза"></button><input type="range" min="0" max="1000" value="0" aria-label="Положение в цикле"><button aria-label="Скорость">1×</button></div>'+
